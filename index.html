@@ -67,7 +67,7 @@ button:focus-visible{outline:4px solid var(--c);outline-offset:2px}[hidden]{disp
 #bon{background:var(--d);color:#fff;border-radius:22px;padding:14px 16px}#bon b{color:var(--on)}#bon div{font:700 25px "Atkinson Hyperlegible",Arial,sans-serif;letter-spacing:.32em;margin-top:4px;overflow-wrap:anywhere}
 #fact{background:var(--d);color:#fff;border-radius:22px;padding:16px;font-size:19px}#fact b{display:block;color:var(--on);font-size:18px;font-weight:800}
 .row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.row button{background:#fff;border-radius:26px;padding:6px}
-#win{position:fixed;inset:0;background:var(--d);color:#fff;z-index:5;overflow:auto;display:flex;flex-direction:column}
+#win{position:fixed;top:0;right:0;bottom:0;left:0;background:var(--d);color:#fff;z-index:5;overflow:auto;display:flex;flex-direction:column}
 #win .in{padding:24px;width:min(100%,620px);margin:auto}#win h2{font-size:44px;line-height:1.05;font-weight:800}#win p{font-size:21px;margin:14px 0 24px}
 #win button{background:var(--c);color:#0B1B4D;border-radius:30px;padding:14px 26px;font-size:20px;margin:0 8px 10px 0}#win button+button{background:#fff}
 @media(min-width:560px) and (max-width:899px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}#list li{font-size:17px}}
@@ -80,134 +80,611 @@ button:focus-visible{outline:4px solid var(--c);outline-offset:2px}[hidden]{disp
 <div id="side"><div id="say" aria-live="polite"></div><div class="row"><button id="hint">Hint</button><button id="again">Restart</button><button id="next">Next</button></div><ul id="list"></ul><div id="cwp" hidden></div><div id="bon"><b>Bonus word</b> <span id="clue"></span><div id="blank"></div></div><div id="fact"><b>Did you know?</b><span id="ft"></span></div></div></div></main>
 <div id="win" hidden><svg class="art" id="warts" aria-hidden="true"></svg><div class="in"><h2 id="wh">Well done!</h2><p id="wf"></p><button id="wn">Next puzzle</button><button id="wc">Look at the grid</button></div></div>
 <script>{
-const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',N=13,KEY='puz1';
-const PAL=[['#0B1B4D','#E0157A','#19B5C6','#FF9B54','#E9EDFF'],['#4A154B','#FF7A59','#B79CED','#FFB8D2','#F8ECF8'],['#0B4F6C','#FF9B54','#7CC6FE','#E0157A','#E3F4FB'],['#3B2A8C','#FF5DA2','#4FD6CB','#FFB26B','#EEEBFF'],['#7A1145','#19B5C6','#FF9F8F','#C9B6FF','#FDEAF1']];
-const TX={"en":{"books":"My books","col":"Collections","cart":"Cart","hero":"Puzzles for quiet moments","how":"Slide your finger over a word, and the list checks it off for you.","have":"The companion app for your book. Unlock its puzzles here.","cont":"Continue: ","of":" of ","unl":"Unlock {0} puzzles","colp":"Every collection, in one place. Pick the kind of puzzle you enjoy.","yours":"Yours","openb":"Open","soon":"Coming soon","havebk":"I have the book","amz":"See the book on Amazon","incart":"In your cart. See cart","add":"Add to cart","nonet":"Please connect to the internet and open the app again.","all":"All","ws":"Word search","cw":"Crosswords","pz":"{0} puzzles","none":"Nothing here yet.","ycart":"Your cart","rem":"Remove","swap":"Get {0} for {1} instead","tot":"Total","pay":"Pay by card or PayPal","gum":"You pay on Gumroad, our secure payment partner. Taxes, if any, are added there.","empty":"Your cart is empty.","goshop":"See the collections","paid":"Already paid?","paste":"Paste the license key from your receipt email. For several books, paste all the keys.","unlb":"Unlock my books","mword":"Not that one. You can check it in the answers at the back.","mkey":"We could not find that code. Please check it and try again.","muses":"This code has been used on too many devices. Reply to your receipt email and we will help.","mstore":"Something is not answering right now. Please try again in a minute.","mnet":"No internet connection. Please connect and try again.","one":"One moment","puz":"Puzzles","pof":"Puzzle {0} of {1}","slide":"Slide your finger over a word","hint":"Hint","again":"Restart","next":"Next","bon":"Bonus word","dyk":"Did you know?","nextp":"Next puzzle","look":"Look at the grid","allp":"All puzzles","lgrid":"Letter grid","cgrid":"Crossword grid","del":"Delete","chk":"Check my letters","red":"The red letters are not right","good":"So far, so good","tapq":"Tap a square, then type","well":"Well done!","cwf":"You solved the whole crossword.","clue":"{0} across, {1} letters","clued":"{0} down, {1} letters","acr":"Across","dow":"Down","wdone":"{0} of {1} words found","already":"{0} is already found","bfound":"Bonus word: {0}!","found":"You found {0}","perf":"All 13 words. Perfect!","more":"One more is still hiding, the bonus word: {0}.","findb":"Find the bonus word","notw":"Not a word on the list. Try again.","tapl":"Now tap the last letter of the word","every":"Every word is found","onel":"One letter for you","bstart":"The bonus word starts here","start":"{0} starts here","sure":"Tap Restart again to clear this puzzle","fresh":"A fresh start","inen":"In English","inpt":"In Portuguese","inst":"Keep this app on your home screen","ios":"To keep this app on your home screen: tap the Share button in your browser, then Add to Home Screen.","lang":"Language"},"pt":{"books":"Meus livros","col":"Coleções","cart":"Carrinho","hero":"Passatempos para momentos tranquilos","how":"Passe o dedo sobre a palavra, e ela é marcada na lista para você.","have":"O aplicativo que acompanha o seu livro. Libere os jogos aqui.","cont":"Continuar: ","of":" de ","unl":"Liberar {0} jogos","colp":"Todas as coleções em um só lugar. Escolha o tipo de passatempo de que você gosta.","yours":"É seu","openb":"Abrir","soon":"Em breve","havebk":"Eu tenho o livro","amz":"Ver o livro na Amazon","incart":"No carrinho. Ver carrinho","add":"Colocar no carrinho","nonet":"Conecte-se à internet e abra o aplicativo de novo.","all":"Todos","ws":"Caça-palavras","cw":"Palavras cruzadas","pz":"{0} jogos","none":"Ainda não há nada aqui.","ycart":"Seu carrinho","rem":"Remover","swap":"Levar {0} por {1}","tot":"Total","pay":"Pagar com cartão ou PayPal","gum":"O pagamento é feito no Gumroad, nosso parceiro de pagamento seguro. Se houver impostos, eles são somados lá.","empty":"Seu carrinho está vazio.","goshop":"Ver as coleções","paid":"Já pagou?","paste":"Cole o código do e-mail do seu recibo. Se comprou vários livros, cole todos os códigos.","unlb":"Liberar meus livros","mword":"Não é essa. Confira nas respostas, no fim do livro.","mkey":"Não encontramos esse código. Confira e tente de novo.","muses":"Esse código já foi usado em muitos aparelhos. Responda ao e-mail do recibo e nós ajudamos.","mstore":"Algo não está respondendo agora. Tente de novo em um minuto.","mnet":"Sem internet. Conecte-se e tente de novo.","one":"Um momento","puz":"Jogos","pof":"Jogo {0} de {1}","slide":"Passe o dedo sobre uma palavra","hint":"Dica","again":"Recomeçar","next":"Próximo","bon":"Palavra bônus","dyk":"Você sabia?","nextp":"Próximo jogo","look":"Ver o jogo","allp":"Todos os jogos","lgrid":"Quadro de letras","cgrid":"Quadro das cruzadas","del":"Apagar","chk":"Conferir minhas letras","red":"As letras vermelhas não estão certas","good":"Até aqui, tudo certo","tapq":"Toque em um quadrado e digite","well":"Muito bem!","cwf":"Você completou as palavras cruzadas.","clue":"{0} horizontal, {1} letras","clued":"{0} vertical, {1} letras","acr":"Horizontais","dow":"Verticais","wdone":"{0} de {1} palavras encontradas","already":"{0} já foi encontrada","bfound":"Palavra bônus: {0}!","found":"Você achou {0}","perf":"Todas as 13 palavras. Perfeito!","more":"Ainda falta uma, a palavra bônus: {0}.","findb":"Procurar a palavra bônus","notw":"Essa não está na lista. Tente de novo.","tapl":"Agora toque na última letra da palavra","every":"Todas as palavras foram encontradas","onel":"Uma letra para você","bstart":"A palavra bônus começa aqui","start":"{0} começa aqui","sure":"Toque em Recomeçar de novo para limpar este jogo","fresh":"Tudo limpo, pode começar","inen":"Em inglês","inpt":"Em português","inst":"Deixar o aplicativo na tela inicial","ios":"Para deixar o aplicativo na tela inicial: toque no botão Compartilhar do navegador e depois em Adicionar à Tela de Início.","lang":"Idioma"}};
-const L_=(k,...a)=>TX[st.ui][k].replace(/\{(\d)\}/g,(m,i)=>a[i]);
-// grid letters: no accents, no hyphens, C for C-cedilla
-const norm=w=>String(w).toUpperCase().normalize('NFD').replace(/[^A-Z]/g,'');
-let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if(!$('home').hidden&&tab==='books')home()});addEventListener('appinstalled',()=>{ask=null;if(!$('home').hidden)home()});
-const inst=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone?'':ask?`<button class="big w" id="inst" style="margin-top:28px">${L_('inst')}</button>`:/iPhone|iPad/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1?`<p style="margin-top:28px">${L_('ios')}</p>`:'';
-let P=[],B=null,cur=0,CAT={items:[]},LIB={},st={f:{},last:'',cart:[],keys:{}},a0=null,drag=null,tap=null,tab='books';
-try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
-try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('pack:'))try{const b=JSON.parse(localStorage.getItem(k));if(b.puzzles)LIB[b.id]=b}catch(e){}}}catch(e){}
-st.ui='en';
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const rnd=s=>()=>(s=Math.imul(s^s>>>15,s|1),s^=s+Math.imul(s^s>>>7,s|61),((s^s>>>14)>>>0)/4294967296);
-// geometric tiles, 10 x 10 units
-const T={petal:(a,b,g)=>`<path fill="${a}" d="M0 10Q0 0 10 0Q10 10 0 10"/><path stroke="${g}" stroke-width=".4" d="M2 8L7 3"/>`,
-flower:(a,b)=>`<path fill="${a}" d="M5 5Q5 0 0 0Q0 5 5 5Q10 5 10 0Q5 0 5 5Q5 10 10 10Q10 5 5 5Q0 5 0 10Q5 10 5 5"/><circle cx="5" cy="5" r="1.3" fill="${b}"/>`,
-quarter:(a,b,g)=>`<circle cy="10" r="10" fill="${a}"/><circle cy="10" r="6.2" fill="${b}"/><circle cy="10" r="2.8" fill="${g}"/>`,
-sun:(a,b)=>`<circle cx="5" cy="10" r="4.2" fill="${a}"/><path stroke="${b}" stroke-width=".6" stroke-linecap="round" d="M5 4.4V2.6M1.5 5.7L.7 4.6M8.5 5.7L9.3 4.6"/>`,
-wing:(a,b)=>`<path fill="${a}" d="M5 5Q5 .6 .4 .6Q.4 5 5 5Q9.6 5 9.6 .6Q5 .6 5 5"/><path fill="${b}" d="M5 5Q5 9 1.6 9Q1.6 5 5 5Q8.4 5 8.4 9Q5 9 5 5"/><path stroke="#fff" stroke-width=".7" stroke-linecap="round" d="M5 3.4V7.4"/>`,
-cup:(a,b)=>`<path fill="${a}" d="M1.2 4.8H7.8A3.3 3.3 0 0 1 1.2 4.8"/><circle cx="7.8" cy="5.9" r="1.1" fill="none" stroke="${a}" stroke-width=".7"/><path stroke="${b}" stroke-width=".6" stroke-linecap="round" fill="none" d="M1.4 9H7.6M3 3.8Q2 2.8 3 1.4M5 3.8Q4 2.8 5 1.4M7 3.8Q6 2.8 7 1.4"/>`,
-drop:(a,b)=>`<path fill="${a}" d="M5 1Q8 4.4 8 6.2A3 3 0 0 1 2 6.2Q2 4.4 5 1"/><circle cx="5.8" cy="6.5" r="1" fill="${b}"/>`,
-wave:(a,b)=>[1.5,4,6.5,9].map((y,i)=>`<path fill="none" stroke="${i%2?a:b}" stroke-width="1" d="M0 ${y}Q2.5 ${y-2} 5 ${y}T10 ${y}"/>`).join(''),
-moon:(a,b,g)=>`<circle cx="5" cy="5" r="3.8" fill="${a}"/><circle cx="6.6" cy="4" r="3.2" fill="${g}"/><circle cx="7.3" cy="3.4" r=".6" fill="${b}"/>`};
-const SET=[['petal','flower','quarter','sun','drop'],['cup','quarter','petal','flower','moon'],['wing','wave','petal','sun','quarter']];
-const art=(el,nx,ny,pal,set,seed)=>{const r=rnd(seed*7919+13);let h='',l='';for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){let k;do k=set[r()*set.length|0];while(k===l);l=k;const c=[...pal].sort(()=>r()-.5),q=/petal|quarter/.test(k)?(r()*4|0)*90:0;h+=`<svg x="${x*10}" y="${y*10}" width="10.03" height="10.03" viewBox="0 0 10 10"><rect width="10" height="10" fill="${c[0]}"/><g transform="rotate(${q} 5 5)">${T[k](c[1],c[2],c[0])}</g></svg>`}el.setAttribute('viewBox',`0 0 ${nx*10} ${ny*10}`);el.innerHTML=h};
-const id=(i,b=B)=>b.id+':'+i,F=()=>st.f[id(cur)]||(st.f[id(cur)]=[]),done=(i,b=B)=>b.type==='crossword'?cwDone(b,i):b.puzzles[i].w.every(w=>(st.f[id(i,b)]||[]).includes(w));
-const at=(r,c)=>P[cur].g[r*N+c],pal=i=>PAL[((i/10|0)+(B.art||0))%5];
-const D8=[[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];
-const find=x=>{const w=norm(x);for(let r=0;r<N;r++)for(let c=0;c<N;c++)for(const[a,b]of D8){let k=0;while(k<w.length&&r+a*k>=0&&r+a*k<N&&c+b*k>=0&&c+b*k<N&&at(r+a*k,c+b*k)===w[k])k++;if(k===w.length)return[r,c,r+a*(k-1),c+b*(k-1)]}};
-const line=([r,c,R,C],cls,col)=>{const l=document.createElementNS(NS,'line');for(const[k,v]of Object.entries({x1:c+.5,y1:r+.5,x2:C+.5+(r===R&&c===C?.001:0),y2:R+.5,class:cls}))l.setAttribute(k,v);if(col)l.setAttribute('stroke',col);return l};
-const esc=s=>String(s).replace(/[&<>"]/g,m=>`&#${m.charCodeAt()};`),money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:CAT.currency||'USD'}).format(n);
-const BG=['#19B5C6','#FFB8D2','#FF9B54','#B79CED','#7CC6FE'],owned=it=>it.packs.every(p=>LIB[p]),ready=it=>it.price>0&&!!(it.gumroad||window.DEMO),item=i=>CAT.items.find(x=>x.id===i);
-const inCart=()=>st.cart.map(item).filter(i=>i&&ready(i)&&!owned(i));
-const MSG={};for(const k of['word','key','uses','store','net'])Object.defineProperty(MSG,k,{get:()=>L_('m'+k)});
-const kind=t=>L_(t==='crossword'?'cw':'ws'),mine=i=>i.lang||'en';let fk='';
-async function local(b){const f=await fetch(`${b.item}.bin`);if(!f.ok)throw 1;const d=new Uint8Array(await f.arrayBuffer()),S=crypto.subtle,k=await S.importKey('raw',new TextEncoder().encode(String(b.word).trim().toUpperCase()),'PBKDF2',false,['deriveKey']),a=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:300000},k,{name:'AES-GCM',length:256},false,['decrypt']);
- try{const p=await S.decrypt({name:'AES-GCM',iv:d.slice(16,28)},a,d.slice(28));return new Response(JSON.stringify({item:b.item,packs:JSON.parse(new TextDecoder().decode(p))}))}catch(e){return new Response('{"error":"word"}',{status:403})}}
-async function unlock(body){let r;try{r=await local(body)}catch(e){return MSG.net}
- let j={};try{j=await r.json()}catch(e){}if(!r.ok||!j.packs)return MSG[j.error]||MSG.store;
- for(const b of j.packs){LIB[b.id]=b;try{localStorage.setItem('pack:'+b.id,JSON.stringify(b))}catch(e){}}
- if(body.key)st.keys[body.key]=j.item;st.cart=st.cart.filter(c=>c!==j.item&&!owned(item(c)||{packs:['-']}));save();return''}
-const stat=()=>{document.documentElement.lang=st.ui;for(const[i,k]of[['hint','hint'],['again','again'],['next','next'],['wn','nextp']])$(i).textContent=L_(k);$('bon').firstElementChild.textContent=L_('bon');$('fact').firstElementChild.textContent=L_('dyk');$('back').setAttribute('aria-label',L_('allp'));$('grid').setAttribute('aria-label',L_('lgrid'));};
-function home(t){if(typeof t==='string')tab=t;$('play').hidden=$('win').hidden=true;$('home').hidden=false;B=null;
- const c=inCart(),V=$('view');[...$('tabs').children].forEach(b=>{b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(b.dataset.t==='cart')b.innerHTML=L_('cart')+(c.length?`<i>${c.length}</i>`:'');else b.textContent=L_(b.dataset.t==='books'?'books':'col')});$('tabs').lastElementChild.hidden=!CAT.items.some(ready);$('tabs').style.gridTemplateColumns=`repeat(${CAT.items.some(ready)?3:2},1fr)`;stat();
- if(tab==='books'){const L=Object.values(LIB).sort((a,b)=>a.id<b.id?-1:1),[lb,li]=st.last.split(':'),go=LIB[lb]&&LIB[lb].puzzles[+li];
-  V.innerHTML=`<h1>${L_(L.length?'books':'hero')}</h1><p>${L_(L.length?'how':'have')}</p>${go?`<button class="big o" id="go" style="width:auto">${L_('cont')}${esc(go.t)}</button>`:''}<div id="vols">${L.map(b=>`<section class="vol" style="background:${BG[b.art%5||0]}"><svg class="art" data-a="${b.art}" aria-hidden="true"></svg><div><h2>${esc(b.title)}</h2>${secs(b).map(([n,i,e])=>`<button class="sec" data-b="${b.id}" data-i="${i}">${esc(n)}<b>${[...Array(e-i).keys()].filter(k=>done(i+k,b)).length}${L_('of')}${e-i}</b></button>`).join('')}</div></section>`).join('')}${CAT.items.filter(i=>i.book&&!i.soon&&!owned(i)).map(i=>`<section class="vol" style="background:${BG[i.art%5]}"><svg class="art" data-a="${i.art}" aria-hidden="true"></svg><div><h2>${esc(i.name)}</h2><form class="lock" data-v="${i.id}" style="padding:10px 0 0"><label for="k-${i.id}" lang="${mine(i)}">${esc(i.book)}</label><input id="k-${i.id}" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>${L_('unl',i.count)}</button><output aria-live="polite"></output></form></div></section>`).join('')}</div>`+inst()}
- else if(tab==='shop'){const ks=['wordsearch','crossword'],lg=[...new Set(CAT.items.map(mine))].sort((x,y)=>(y===st.ui)-(x===st.ui));
-  V.innerHTML=`<h2 class="h">${L_('col')}</h2><p>${L_('colp')}</p><div class="chips">${['',...ks].map(k=>`<button data-f="${k}" aria-pressed="${fk===k}">${k?kind(k):L_('all')}</button>`).join('')}</div>${lg.map(g=>{const I=CAT.items.filter(i=>mine(i)===g&&(!fk||i.type===fk));return I.length?`${lg.length>1?`<h3 class="g">${L_('in'+g)}</h3>`:''}<div class="shelf" style="margin-top:28px">${I.map(i=>`<section class="item" style="background:${BG[i.art%5]}"><svg class="art" data-a="${i.art}" aria-hidden="true"></svg><div><small>${kind(i.type)}</small><h3 lang="${g}">${esc(i.name)}</h3>${i.about?`<span lang="${g}">${esc(i.about)}.</span>`:''}${i.count?`<span>${L_('pz',i.count)}</span>`:''}${i.soon?`<strong>${L_('soon')}</strong>`:owned(i)?`<strong>${L_('yours')}</strong><button class="big" data-open="${i.packs[0]}">${L_('openb')}</button>`:(ready(i)?`<strong>${money(i.price)}</strong>${st.cart.includes(i.id)?`<button class="big o" data-tab="cart">${L_('incart')}</button>`:`<button class="big" data-add="${i.id}">${L_('add')}</button>`}`:'')+(i.book?`<button class="big${ready(i)?' w':''}" data-have="${i.id}">${L_('havebk')}</button>`:'')+(i.amazon?`<a class="big w" href="${esc(i.amazon)}" target="_blank" rel="noopener">${L_('amz')}</a>`:'')}</div></section>`).join('')}</div>`:''}).join('')||`<p>${CAT.items.length?L_('none'):L_('nonet')}</p>`}`}
- else{const kit=CAT.items.find(k=>k.packs.length>1&&ready(k)&&!owned(k)&&!st.cart.includes(k.id)&&c.filter(x=>x.packs.every(p=>k.packs.includes(p))).reduce((s,x)=>s+x.price,0)>=k.price);
-  V.innerHTML=`<div class="col"><h2 class="h" style="margin-bottom:16px">${L_('ycart')}</h2>${c.length?`${c.map(i=>`<div class="line"><span>${esc(i.name)}</span><b>${money(i.price)}</b><button class="link" data-del="${i.id}" aria-label="${L_('rem')} ${esc(i.name)}">${L_('rem')}</button></div>`).join('')}${kit?`<button class="link" data-swap="${kit.id}">${L_('swap',esc(kit.name),money(kit.price))}</button>`:''}<div class="total"><span>${L_('tot')}</span><span>${money(c.reduce((s,i)=>s+i.price,0))}</span></div><button class="big o" id="pay">${L_('pay')}</button><p style="font-size:17px;margin-top:12px">${L_('gum')}</p>`:`<p>${L_('empty')}</p><button class="big o" data-tab="shop">${L_('goshop')}</button>`}
-  <form class="box" id="redeem"><h3>${L_('paid')}</h3><label for="code">${L_('paste')}</label><textarea id="code" autocomplete="off" spellcheck="false" autocapitalize="characters"></textarea><button class="big">${L_('unlb')}</button><output aria-live="polite"></output></form></div>`}
- V.querySelectorAll('svg[data-a]').forEach((e,k)=>{const a=+e.dataset.a||0;art(e,6,2,PAL[a%5],SET[a%3],a+3)});if(t)scrollTo(0,0)}
-const secs=b=>{const o=[];b.puzzles.forEach((p,i)=>{if(!o.length||p.s!==o.at(-1)[0])o.push([p.s||L_('puz'),i,i+1]);else o.at(-1)[2]=i+1});return o};
-function openBook(b,i){if(!LIB[b])return home('books');B=LIB[b];P=B.puzzles;open(i)}
-function open(i){if(!B||i>=P.length)return home('books');cur=i;st.last=id(i);save();const p=P[cur],c=pal(cur),R=document.documentElement.style,cw=B.type==='crossword';
- ['--d','--a','--b','--c','--t'].forEach((k,j)=>R.setProperty(k,c[j]));R.setProperty('--on',c[0]==='#0B4F6C'?c[1]:c[3]);
- $('home').hidden=$('win').hidden=true;$('play').hidden=false;$('ttl').textContent=p.t;$('where').textContent=L_('pof',cur+1,P.length);for(const e of['ttl','clue','ft','list','cwp'])$(e).lang=B.lang||'en';
- $('arc').setAttribute('stroke',c[3]==='#E0157A'?c[1]:c[3]);art($('strip'),24,1,c,SET[(B.art||0)%3],cur+1);
- $('cwp').hidden=!cw;$('list').hidden=$('bon').hidden=cw;$('fact').hidden=!p.f;$('ft').textContent=p.f||'';$('card').hidden=false;$('cw')?.remove();$('grid').style.display=cw?'none':'';card.style.touchAction=cw?'manipulation':'none';tap=drag=null;
- if(cw){cwOpen();scrollTo(0,0);return}
- $('clue').textContent=p.c;const g=$('grid');g.innerHTML='<g id="caps"></g>'+[...p.g].map((ch,k)=>`<text x="${k%N+.5}" y="${(k/N|0)+.785}">${ch}</text>`).join('');say(L_('slide'));draw();scrollTo(0,0)}
-// ---- crossword ----
-let W=null;
-const words=p=>{const R=p.rows.length,C=p.rows[0].length,o=[],num={};let n=0;const ok=(r,c)=>r>=0&&c>=0&&r<R&&c<C&&p.rows[r][c]!=='#';
- for(let r=0;r<R;r++)for(let c=0;c<C;c++){if(!ok(r,c))continue;const a=!ok(r,c-1)&&ok(r,c+1),d=!ok(r-1,c)&&ok(r+1,c);if(a||d){num[r+','+c]=++n;
-  for(const[on,k,dr,dc]of[[a,'A',0,1],[d,'D',1,0]])if(on){const L=[];for(let y=r,x=c;ok(y,x);y+=dr,x+=dc)L.push([y,x]);o.push({n,k,L,clue:(k==='A'?p.across:p.down)[n]||''})}}}
- return{o,num,R,C}};
-const cwDone=(b,i)=>{const p=b.puzzles[i],f=st.f[b.id+':'+i];return!!f&&!Array.isArray(f)&&p.rows.every((r,y)=>[...r].every((ch,x)=>ch==='#'||f[y+','+x]===ch))};
-const G=()=>{const k=id(cur);if(!st.f[k]||Array.isArray(st.f[k]))st.f[k]={};return st.f[k]};
-const full=w=>w.L.every(([y,x])=>G()[y+','+x]===P[cur].rows[y][x]);
-function cwOpen(){const p=P[cur];W=words(p);W.w=W.o[0];W.i=0;W.bad=false;const v=document.createElementNS(NS,'svg');v.id='cw';v.setAttribute('viewBox',`-.03 -.03 ${W.C+.06} ${W.R+.06}`);v.setAttribute('role','img');v.setAttribute('aria-label',L_('cgrid'));card.append(v);
- v.onclick=e=>{const b=v.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W.C|0,y=(e.clientY-b.top)/b.height*W.R|0,h=W.o.filter(w=>w.L.some(q=>q[0]===y&&q[1]===x));if(!h.length)return;const c=W.w.L[W.i];
-  W.w=c[0]===y&&c[1]===x&&h.length>1?h.find(w=>w!==W.w):h.includes(W.w)?W.w:h[0];W.i=W.w.L.findIndex(q=>q[0]===y&&q[1]===x);cwDraw()};
- $('cwp').innerHTML=`<div id="side2" style="display:grid;gap:12px"><div id="clu" aria-live="polite"></div><div id="kb">${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM<'].map(r=>`<div>${[...r].map(k=>`<button data-k="${k}"${k==='<'?` aria-label="${L_('del')}"`:''}>${k==='<'?'&#9003;':k}</button>`).join('')}</div>`).join('')}</div><button class="big" id="chk">${L_('chk')}</button><div id="cls"></div></div>`;
- $('kb').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};$('chk').onclick=()=>{W.bad=true;cwDraw();say(P[cur].rows.some((r,y)=>[...r].some((ch,x)=>G()[y+','+x]&&G()[y+','+x]!==ch))?L_('red'):L_('good'))};
- $('cls').onclick=e=>{const b=e.target.closest('button');if(b){W.w=W.o[+b.dataset.w];W.i=0;cwDraw();card.scrollIntoView({block:'start'})}};say(L_('tapq'));cwDraw()}
-function key(k){const g=G(),q=W.w.L[W.i].join();W.bad=false;if(k==='<'){if(g[q])delete g[q];else if(W.i){W.i--;delete g[W.w.L[W.i].join()]}}
- else{g[q]=k;if(W.i<W.w.L.length-1)W.i++;else if(full(W.w)){const n=W.o.find(w=>!full(w));if(n){W.w=n;W.i=Math.max(0,n.L.findIndex(x=>!g[x.join()]))}}}
- save();cwDraw();const was=cur,b0=B;if(done(cur))setTimeout(()=>{if(cur===was&&B===b0&&!$('play').hidden&&done(cur))celebrate(L_('well'),P[cur].f||L_('cwf'),L_('look'))},600)}
-function cwDraw(){const p=P[cur],g=G(),cur_=W.w.L[W.i].join(),on=new Set(W.w.L.map(String));let h='';
- for(let y=0;y<W.R;y++)for(let x=0;x<W.C;x++){const k=y+','+x,ch=p.rows[y][x];h+=`<rect x="${x}" y="${y}" width="1" height="1" class="${ch==='#'?'b':k===cur_?'s':on.has(k)?'w':''}"/>`;if(W.num[k])h+=`<text class="n" x="${x+.07}" y="${y+.29}">${W.num[k]}</text>`;if(g[k])h+=`<text class="${W.bad&&g[k]!==ch?'x':''}" x="${x+.52}" y="${y+.8}">${g[k]}</text>`}
- $('cw').innerHTML=h;$('clu').innerHTML=`<b>${L_(W.w.k==='A'?'clue':'clued',W.w.n,W.w.L.length)}</b>${esc(W.w.clue)}`;
- $('cls').innerHTML=['A','D'].map(k=>`<h3>${L_(k==='A'?'acr':'dow')}</h3>`+W.o.map((w,i)=>w.k===k?`<button data-w="${i}" class="${full(w)?'ok':''} ${w===W.w?'on':''}"><b>${w.n}</b> ${esc(w.clue)}</button>`:'').join('')).join('');
- const n=W.o.filter(full).length;$('cnt').textContent=`${n}/${W.o.length}`;$('arc').setAttribute('stroke-dasharray',`${n/W.o.length*12} 12`);$('arc').style.opacity=n?1:0;$('ring').setAttribute('aria-label',L_('wdone',n,W.o.length))}
-addEventListener('keydown',e=>{if($('play').hidden||!B||B.type!=='crossword'||!$('win').hidden||e.ctrlKey||e.metaKey||e.altKey)return;const l=e.key.length===1?norm(e.key):'';if(l.length===1)key(l);else if(e.key==='Backspace'){e.preventDefault();key('<')}});
-function celebrate(h,t,c){const q=pal(cur);art($('warts'),8,3,q,SET[(B.art||0)%3],cur+50);$('wh').textContent=h;$('wf').textContent=t;$('wc').textContent=c;$('win').hidden=false;$('wn').focus()}
-const say=t=>$('say').textContent=t;
-function draw(){const p=P[cur],f=F(),c=pal(cur),q=$('caps');q.replaceChildren();
- f.forEach(w=>{const x=find(w);if(x)q.append(line(x,'',w===p.b?c[0]:c[1+Math.max(0,p.w.indexOf(w))%3]))});
- if(tap)q.append(line([...tap,...tap],'now'));
- $('list').innerHTML=p.w.map((w,k)=>`<li class="${f.includes(w)?'ok':''}" style="--k:${c[1+k%3]}66"><i></i><span>${w}</span></li>`).join('');
- const n=p.w.filter(w=>f.includes(w)).length;$('cnt').textContent=`${n}/12`;$('arc').setAttribute('stroke-dasharray',`${n} 12`);$('arc').style.opacity=n?1:0;$('ring').setAttribute('aria-label',L_('wdone',n,12));
- $('blank').textContent=f.includes(p.b)?p.b:'_'.repeat(norm(p.b).length)}
-const cell=e=>{const r=$('grid').getBoundingClientRect();return[Math.min(N-1,Math.max(0,(e.clientY-r.top)/r.height*N|0)),Math.min(N-1,Math.max(0,(e.clientX-r.left)/r.width*N|0))]};
-const snap=([r,c],e)=>{const b=$('grid').getBoundingClientRect(),y=(e.clientY-b.top)/b.height*N-r-.5,x=(e.clientX-b.left)/b.width*N-c-.5;const k=Math.round(Math.atan2(y,x)/(Math.PI/4)),dx=Math.round(Math.cos(k*Math.PI/4)),dy=Math.round(Math.sin(k*Math.PI/4));let n=Math.round(dx&&dy?(Math.abs(x)+Math.abs(y))/2:Math.max(Math.abs(x),Math.abs(y)));while(n>0&&(r+dy*n<0||r+dy*n>=N||c+dx*n<0||c+dx*n>=N))n--;return[r+dy*n,c+dx*n]};
-function tryWord([r,c],[R,C]){const dr=Math.sign(R-r),dc=Math.sign(C-c),n=Math.max(Math.abs(R-r),Math.abs(C-c));if((R-r)*(C-c)&&Math.abs(R-r)!==Math.abs(C-c))return false;
- let s='';for(let k=0;k<=n;k++)s+=at(r+dr*k,c+dc*k);const p=P[cur],f=F(),z=[...s].reverse().join(''),w=[...p.w,p.b].find(x=>{x=norm(x);return x===s||x===z});
- if(!w)return false;if(f.includes(w)){say(L_('already',w));return true}
- f.push(w);save();draw();navigator.vibrate?.(30);say(L_(w===p.b?'bfound':'found',w));
- if(done(cur)&&w!==p.b){const b=f.includes(p.b),was=cur,b0=B;setTimeout(()=>{if(cur!==was||B!==b0||$('play').hidden||!done(cur))return;celebrate(L_(b?'perf':'well'),b?p.f:L_('more',p.c),L_(b?'look':'findb'))},700)}
- return true}
-const card=$('card');
-card.addEventListener('pointerdown',e=>{if(B?.type==='crossword')return;e.preventDefault();if(!e.isPrimary||e.button>0)return;try{card.setPointerCapture(e.pointerId)}catch(_){}drag=cell(e);a0=line([...drag,...drag],'now');$('caps').append(a0)});
-card.addEventListener('pointermove',e=>{if(!drag||!e.isPrimary)return;const[R,C]=snap(drag,e);a0.setAttribute('x2',C+.501);a0.setAttribute('y2',R+.5)});
-card.addEventListener('pointerup',e=>{if(!drag||!e.isPrimary)return;const s=drag,q=snap(s,e);drag=null;
- if(q[0]===s[0]&&q[1]===s[1]){if(tap){const t=tap;tap=null;if(!tryWord(t,s))say(L_('notw'))}else{tap=s;say(L_('tapl'))}}
- else{tap=null;if(!tryWord(s,q))say(L_('notw'))}draw()});
-card.addEventListener('pointercancel',()=>{drag=null;draw()});
-$('hint').onclick=()=>{if(B.type==='crossword'){if(done(cur))return say(L_('every'));const g=G(),r=P[cur].rows,q=W.w.L.find(x=>g[x.join()]!==r[x[0]][x[1]]);if(!q){const n=W.o.find(w=>!full(w));W.w=n;W.i=0;return cwDraw()}W.i=W.w.L.indexOf(q);key(r[q[0]][q[1]]);return say(L_('onel'))}const p=P[cur],w=[...p.w,p.b].find(w=>!F().includes(w));if(!w)return say(L_('every'));draw();const[r,c]=find(w);$('caps').append(line([r,c,r,c],'tip'));card.scrollIntoView({block:'nearest'});say(L_(w===p.b?'bstart':'start',w))};
-let sure=0;$('again').onclick=()=>{const cw=B.type==='crossword';if((cw?Object.keys(G()).length:F().length)&&Date.now()-sure>4000){sure=Date.now();return say(L_('sure'))}sure=0;st.f[id(cur)]=cw?{}:[];save();tap=null;cw?cwDraw():draw();say(L_('fresh'))};
-$('next').onclick=$('wn').onclick=()=>open(cur+1);$('wc').onclick=()=>$('win').hidden=true;$('back').onclick=()=>home('books');
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)home(b.dataset.t)};
-$('view').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(b.id==='inst'){ask?.prompt();ask=null}
- else if(b.id==='go'){const[q,i]=st.last.split(':');openBook(q,+i)}
- else if(d.b){const k=LIB[d.b],s=secs(k).find(x=>x[1]===+d.i);let i=s[1];while(i<s[2]&&done(i,k))i++;openBook(d.b,i<s[2]?i:s[1])}
- else if(d.add){const it=item(d.add);st.cart=st.cart.filter(c=>!item(c)?.packs.every(p=>it.packs.includes(p)));if(!st.cart.some(c=>it.packs.every(p=>item(c).packs.includes(p))))st.cart.push(it.id);save();home()}
- else if(d.del){st.cart=st.cart.filter(c=>c!==d.del);save();home()}
- else if(d.swap){const k=item(d.swap);st.cart=st.cart.filter(c=>!item(c)?.packs.every(p=>k.packs.includes(p)));st.cart.push(k.id);save();home()}
- else if(d.open){home('books');document.querySelector(`[data-b="${d.open}"]`)?.closest('.vol').scrollIntoView()}else if('f'in d){fk=d.f;home()}else if(d.have){home('books');const e=$('k-'+d.have);if(e){e.scrollIntoView({block:'center'});e.focus({preventScroll:true})}}else if(d.tab)home(d.tab);
- else if(b.id==='pay'){const c=inCart();if(window.DEMO)return DEMOPAY(c);location.href=c.length===1?`https://${CAT.seller}.gumroad.com/l/${c[0].gumroad}?wanted=true`:'https://gumroad.com/checkout?'+c.map(i=>'product='+encodeURIComponent(i.gumroad)).join('&')}};
-$('view').onsubmit=async e=>{e.preventDefault();const f=e.target,o=f.querySelector('output'),b=f.querySelector('button');if(b.disabled)return;b.disabled=true;o.textContent=L_('one');
- if(f.id==='redeem'){const K=[...new Set($('code').value.toUpperCase().match(/[A-Z0-9]{4,}(?:-[A-Z0-9]{4,})+/g)||[])];let bad=[],m=K.length?'':MSG.key;for(const k of K){const r=await unlock({key:k,again:!!st.keys[k]});if(r){m=r;bad.push(k)}}
-  if(m){home();$('code').value=bad.join('\n')||'';$('redeem').querySelector('output').textContent=m}else home('books')}
- else{const m=await unlock({item:f.dataset.v,word:f.querySelector('input').value});if(m){o.textContent=m;b.disabled=false}else home('books')}};
-art($('hero'),innerWidth<700?6:12,innerWidth<700?3:2,PAL[0],SET[0],5);
-const boot=()=>{home('books');fetch('catalog.json').then(r=>r.json()).then(j=>{CAT=j;try{localStorage.setItem('cat',JSON.stringify(j))}catch(e){}}).catch(()=>{try{CAT=JSON.parse(localStorage.getItem('cat'))||CAT}catch(e){}}).finally(()=>{if($('play').hidden)home()})};
-boot();
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-}</script></body></html>
+  let home2 = function(t) {
+    if (typeof t === "string") tab = t;
+    $("play").hidden = $("win").hidden = true;
+    $("home").hidden = false;
+    B = null;
+    const c = inCart(), V = $("view");
+    [...$("tabs").children].forEach((b) => {
+      b.dataset.t === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+      if (b.dataset.t === "cart") b.innerHTML = L_("cart") + (c.length ? `<i>${c.length}</i>` : "");
+      else b.textContent = L_(b.dataset.t === "books" ? "books" : "col");
+    });
+    $("tabs").lastElementChild.hidden = !CAT.items.some(ready);
+    $("tabs").style.gridTemplateColumns = `repeat(${CAT.items.some(ready) ? 3 : 2},1fr)`;
+    stat();
+    if (tab === "books") {
+      const L = Object.values(LIB).sort((a, b) => a.id < b.id ? -1 : 1), [lb, li] = st.last.split(":"), go = LIB[lb] && LIB[lb].puzzles[+li];
+      V.innerHTML = `<h1>${L_(L.length ? "books" : "hero")}</h1><p>${L_(L.length ? "how" : "have")}</p>${go ? `<button class="big o" id="go" style="width:auto">${L_("cont")}${esc(go.t)}</button>` : ""}<div id="vols">${L.map((b) => `<section class="vol" style="background:${BG[b.art % 5 || 0]}"><svg class="art" data-a="${b.art}" aria-hidden="true"></svg><div><h2>${esc(b.title)}</h2>${secs(b).map(([n, i, e]) => `<button class="sec" data-b="${b.id}" data-i="${i}">${esc(n)}<b>${[...Array(e - i).keys()].filter((k) => done(i + k, b)).length}${L_("of")}${e - i}</b></button>`).join("")}</div></section>`).join("")}${CAT.items.filter((i) => i.book && !i.soon && !owned(i)).map((i) => `<section class="vol" style="background:${BG[i.art % 5]}"><svg class="art" data-a="${i.art}" aria-hidden="true"></svg><div><h2>${esc(i.name)}</h2><form class="lock" data-v="${i.id}" style="padding:10px 0 0"><label for="k-${i.id}" lang="${mine(i)}">${esc(i.book)}</label><input id="k-${i.id}" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>${L_("unl", i.count)}</button><output aria-live="polite"></output></form></div></section>`).join("")}</div>` + inst();
+    } else if (tab === "shop") {
+      const ks = ["wordsearch", "crossword"], lg = [...new Set(CAT.items.map(mine))].sort((x, y) => (y === st.ui) - (x === st.ui));
+      V.innerHTML = `<h2 class="h">${L_("col")}</h2><p>${L_("colp")}</p><div class="chips">${["", ...ks].map((k) => `<button data-f="${k}" aria-pressed="${fk === k}">${k ? kind(k) : L_("all")}</button>`).join("")}</div>${lg.map((g) => {
+        const I = CAT.items.filter((i) => mine(i) === g && (!fk || i.type === fk));
+        return I.length ? `${lg.length > 1 ? `<h3 class="g">${L_("in" + g)}</h3>` : ""}<div class="shelf" style="margin-top:28px">${I.map((i) => `<section class="item" style="background:${BG[i.art % 5]}"><svg class="art" data-a="${i.art}" aria-hidden="true"></svg><div><small>${kind(i.type)}</small><h3 lang="${g}">${esc(i.name)}</h3>${i.about ? `<span lang="${g}">${esc(i.about)}.</span>` : ""}${i.count ? `<span>${L_("pz", i.count)}</span>` : ""}${i.soon ? `<strong>${L_("soon")}</strong>` : owned(i) ? `<strong>${L_("yours")}</strong><button class="big" data-open="${i.packs[0]}">${L_("openb")}</button>` : (ready(i) ? `<strong>${money(i.price)}</strong>${st.cart.includes(i.id) ? `<button class="big o" data-tab="cart">${L_("incart")}</button>` : `<button class="big" data-add="${i.id}">${L_("add")}</button>`}` : "") + (i.book ? `<button class="big${ready(i) ? " w" : ""}" data-have="${i.id}">${L_("havebk")}</button>` : "") + (i.amazon ? `<a class="big w" href="${esc(i.amazon)}" target="_blank" rel="noopener">${L_("amz")}</a>` : "")}</div></section>`).join("")}</div>` : "";
+      }).join("") || `<p>${CAT.items.length ? L_("none") : L_("nonet")}</p>`}`;
+    } else {
+      const kit = CAT.items.find((k) => k.packs.length > 1 && ready(k) && !owned(k) && !st.cart.includes(k.id) && c.filter((x) => x.packs.every((p) => k.packs.includes(p))).reduce((s, x) => s + x.price, 0) >= k.price);
+      V.innerHTML = `<div class="col"><h2 class="h" style="margin-bottom:16px">${L_("ycart")}</h2>${c.length ? `${c.map((i) => `<div class="line"><span>${esc(i.name)}</span><b>${money(i.price)}</b><button class="link" data-del="${i.id}" aria-label="${L_("rem")} ${esc(i.name)}">${L_("rem")}</button></div>`).join("")}${kit ? `<button class="link" data-swap="${kit.id}">${L_("swap", esc(kit.name), money(kit.price))}</button>` : ""}<div class="total"><span>${L_("tot")}</span><span>${money(c.reduce((s, i) => s + i.price, 0))}</span></div><button class="big o" id="pay">${L_("pay")}</button><p style="font-size:17px;margin-top:12px">${L_("gum")}</p>` : `<p>${L_("empty")}</p><button class="big o" data-tab="shop">${L_("goshop")}</button>`}
+  <form class="box" id="redeem"><h3>${L_("paid")}</h3><label for="code">${L_("paste")}</label><textarea id="code" autocomplete="off" spellcheck="false" autocapitalize="characters"></textarea><button class="big">${L_("unlb")}</button><output aria-live="polite"></output></form></div>`;
+    }
+    V.querySelectorAll("svg[data-a]").forEach((e, k) => {
+      const a = +e.dataset.a || 0;
+      art(e, 6, 2, PAL[a % 5], SET[a % 3], a + 3);
+    });
+    if (t) scrollTo(0, 0);
+  }, openBook2 = function(b, i) {
+    if (!LIB[b]) return home2("books");
+    B = LIB[b];
+    P = B.puzzles;
+    open2(i);
+  }, open2 = function(i) {
+    var _a;
+    if (!B || i >= P.length) return home2("books");
+    cur = i;
+    st.last = id(i);
+    save();
+    const p = P[cur], c = pal(cur), R = document.documentElement.style, cw = B.type === "crossword";
+    ["--d", "--a", "--b", "--c", "--t"].forEach((k, j) => R.setProperty(k, c[j]));
+    R.setProperty("--on", c[0] === "#0B4F6C" ? c[1] : c[3]);
+    $("home").hidden = $("win").hidden = true;
+    $("play").hidden = false;
+    $("ttl").textContent = p.t;
+    $("where").textContent = L_("pof", cur + 1, P.length);
+    for (const e of ["ttl", "clue", "ft", "list", "cwp"]) $(e).lang = B.lang || "en";
+    $("arc").setAttribute("stroke", c[3] === "#E0157A" ? c[1] : c[3]);
+    art($("strip"), 24, 1, c, SET[(B.art || 0) % 3], cur + 1);
+    $("cwp").hidden = !cw;
+    $("list").hidden = $("bon").hidden = cw;
+    $("fact").hidden = !p.f;
+    $("ft").textContent = p.f || "";
+    $("card").hidden = false;
+    (_a = $("cw")) == null ? void 0 : _a.remove();
+    $("grid").style.display = cw ? "none" : "";
+    card.style.touchAction = cw ? "manipulation" : "none";
+    tap = drag = null;
+    if (cw) {
+      cwOpen2();
+      scrollTo(0, 0);
+      return;
+    }
+    $("clue").textContent = p.c;
+    const g = $("grid");
+    g.innerHTML = '<g id="caps"></g>' + [...p.g].map((ch, k) => `<text x="${k % N + 0.5}" y="${(k / N | 0) + 0.785}">${ch}</text>`).join("");
+    say(L_("slide"));
+    draw2();
+    scrollTo(0, 0);
+  }, cwOpen2 = function() {
+    const p = P[cur];
+    W = words(p);
+    W.w = W.o[0];
+    W.i = 0;
+    W.bad = false;
+    const v = document.createElementNS(NS, "svg");
+    v.id = "cw";
+    v.setAttribute("viewBox", `-.03 -.03 ${W.C + 0.06} ${W.R + 0.06}`);
+    v.setAttribute("role", "img");
+    v.setAttribute("aria-label", L_("cgrid"));
+    card.append(v);
+    v.onclick = (e) => {
+      const b = v.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * W.C | 0, y = (e.clientY - b.top) / b.height * W.R | 0, h = W.o.filter((w) => w.L.some((q) => q[0] === y && q[1] === x));
+      if (!h.length) return;
+      const c = W.w.L[W.i];
+      W.w = c[0] === y && c[1] === x && h.length > 1 ? h.find((w) => w !== W.w) : h.includes(W.w) ? W.w : h[0];
+      W.i = W.w.L.findIndex((q) => q[0] === y && q[1] === x);
+      cwDraw2();
+    };
+    $("cwp").innerHTML = `<div id="side2" style="display:grid;gap:12px"><div id="clu" aria-live="polite"></div><div id="kb">${["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM<"].map((r) => `<div>${[...r].map((k) => `<button data-k="${k}"${k === "<" ? ` aria-label="${L_("del")}"` : ""}>${k === "<" ? "&#9003;" : k}</button>`).join("")}</div>`).join("")}</div><button class="big" id="chk">${L_("chk")}</button><div id="cls"></div></div>`;
+    $("kb").onclick = (e) => {
+      const b = e.target.closest("button");
+      if (b) key2(b.dataset.k);
+    };
+    $("chk").onclick = () => {
+      W.bad = true;
+      cwDraw2();
+      say(P[cur].rows.some((r, y) => [...r].some((ch, x) => G()[y + "," + x] && G()[y + "," + x] !== ch)) ? L_("red") : L_("good"));
+    };
+    $("cls").onclick = (e) => {
+      const b = e.target.closest("button");
+      if (b) {
+        W.w = W.o[+b.dataset.w];
+        W.i = 0;
+        cwDraw2();
+        card.scrollIntoView({ block: "start" });
+      }
+    };
+    say(L_("tapq"));
+    cwDraw2();
+  }, key2 = function(k) {
+    const g = G(), q = W.w.L[W.i].join();
+    W.bad = false;
+    if (k === "<") {
+      if (g[q]) delete g[q];
+      else if (W.i) {
+        W.i--;
+        delete g[W.w.L[W.i].join()];
+      }
+    } else {
+      g[q] = k;
+      if (W.i < W.w.L.length - 1) W.i++;
+      else if (full(W.w)) {
+        const n = W.o.find((w) => !full(w));
+        if (n) {
+          W.w = n;
+          W.i = Math.max(0, n.L.findIndex((x) => !g[x.join()]));
+        }
+      }
+    }
+    save();
+    cwDraw2();
+    const was = cur, b0 = B;
+    if (done(cur)) setTimeout(() => {
+      if (cur === was && B === b0 && !$("play").hidden && done(cur)) celebrate2(L_("well"), P[cur].f || L_("cwf"), L_("look"));
+    }, 600);
+  }, cwDraw2 = function() {
+    const p = P[cur], g = G(), cur_ = W.w.L[W.i].join(), on = new Set(W.w.L.map(String));
+    let h = "";
+    for (let y = 0; y < W.R; y++) for (let x = 0; x < W.C; x++) {
+      const k = y + "," + x, ch = p.rows[y][x];
+      h += `<rect x="${x}" y="${y}" width="1" height="1" class="${ch === "#" ? "b" : k === cur_ ? "s" : on.has(k) ? "w" : ""}"/>`;
+      if (W.num[k]) h += `<text class="n" x="${x + 0.07}" y="${y + 0.29}">${W.num[k]}</text>`;
+      if (g[k]) h += `<text class="${W.bad && g[k] !== ch ? "x" : ""}" x="${x + 0.52}" y="${y + 0.8}">${g[k]}</text>`;
+    }
+    $("cw").innerHTML = h;
+    $("clu").innerHTML = `<b>${L_(W.w.k === "A" ? "clue" : "clued", W.w.n, W.w.L.length)}</b>${esc(W.w.clue)}`;
+    $("cls").innerHTML = ["A", "D"].map((k) => `<h3>${L_(k === "A" ? "acr" : "dow")}</h3>` + W.o.map((w, i) => w.k === k ? `<button data-w="${i}" class="${full(w) ? "ok" : ""} ${w === W.w ? "on" : ""}"><b>${w.n}</b> ${esc(w.clue)}</button>` : "").join("")).join("");
+    const n = W.o.filter(full).length;
+    $("cnt").textContent = `${n}/${W.o.length}`;
+    $("arc").setAttribute("stroke-dasharray", `${n / W.o.length * 12} 12`);
+    $("arc").style.opacity = n ? 1 : 0;
+    $("ring").setAttribute("aria-label", L_("wdone", n, W.o.length));
+  }, celebrate2 = function(h, t, c) {
+    const q = pal(cur);
+    art($("warts"), 8, 3, q, SET[(B.art || 0) % 3], cur + 50);
+    $("wh").textContent = h;
+    $("wf").textContent = t;
+    $("wc").textContent = c;
+    $("win").hidden = false;
+    $("wn").focus();
+  }, draw2 = function() {
+    const p = P[cur], f = F(), c = pal(cur), q = $("caps");
+    q.innerHTML = "";
+    f.forEach((w) => {
+      const x = find(w);
+      if (x) q.append(line(x, "", w === p.b ? c[0] : c[1 + Math.max(0, p.w.indexOf(w)) % 3]));
+    });
+    if (tap) q.append(line([...tap, ...tap], "now"));
+    $("list").innerHTML = p.w.map((w, k) => `<li class="${f.includes(w) ? "ok" : ""}" style="--k:${c[1 + k % 3]}66"><i></i><span>${w}</span></li>`).join("");
+    const n = p.w.filter((w) => f.includes(w)).length;
+    $("cnt").textContent = `${n}/12`;
+    $("arc").setAttribute("stroke-dasharray", `${n} 12`);
+    $("arc").style.opacity = n ? 1 : 0;
+    $("ring").setAttribute("aria-label", L_("wdone", n, 12));
+    $("blank").textContent = f.includes(p.b) ? p.b : "_".repeat(norm(p.b).length);
+  }, tryWord2 = function([r, c], [R, C]) {
+    var _a;
+    const dr = Math.sign(R - r), dc = Math.sign(C - c), n = Math.max(Math.abs(R - r), Math.abs(C - c));
+    if ((R - r) * (C - c) && Math.abs(R - r) !== Math.abs(C - c)) return false;
+    let s = "";
+    for (let k = 0; k <= n; k++) s += at(r + dr * k, c + dc * k);
+    const p = P[cur], f = F(), z = [...s].reverse().join(""), w = [...p.w, p.b].find((x) => {
+      x = norm(x);
+      return x === s || x === z;
+    });
+    if (!w) return false;
+    if (f.includes(w)) {
+      say(L_("already", w));
+      return true;
+    }
+    f.push(w);
+    save();
+    draw2();
+    (_a = navigator.vibrate) == null ? void 0 : _a.call(navigator, 30);
+    say(L_(w === p.b ? "bfound" : "found", w));
+    if (done(cur) && w !== p.b) {
+      const b = f.includes(p.b), was = cur, b0 = B;
+      setTimeout(() => {
+        if (cur !== was || B !== b0 || $("play").hidden || !done(cur)) return;
+        celebrate2(L_(b ? "perf" : "well"), b ? p.f : L_("more", p.c), L_(b ? "look" : "findb"));
+      }, 700);
+    }
+    return true;
+  };
+  var home = home2, openBook = openBook2, open = open2, cwOpen = cwOpen2, key = key2, cwDraw = cwDraw2, celebrate = celebrate2, draw = draw2, tryWord = tryWord2;
+  const $ = (i) => document.getElementById(i), NS = "http://www.w3.org/2000/svg", N = 13, KEY = "puz1";
+  const PAL = [["#0B1B4D", "#E0157A", "#19B5C6", "#FF9B54", "#E9EDFF"], ["#4A154B", "#FF7A59", "#B79CED", "#FFB8D2", "#F8ECF8"], ["#0B4F6C", "#FF9B54", "#7CC6FE", "#E0157A", "#E3F4FB"], ["#3B2A8C", "#FF5DA2", "#4FD6CB", "#FFB26B", "#EEEBFF"], ["#7A1145", "#19B5C6", "#FF9F8F", "#C9B6FF", "#FDEAF1"]];
+  const TX = { "en": { "books": "My books", "col": "Collections", "cart": "Cart", "hero": "Puzzles for quiet moments", "how": "Slide your finger over a word, and the list checks it off for you.", "have": "The companion app for your book. Unlock its puzzles here.", "cont": "Continue: ", "of": " of ", "unl": "Unlock {0} puzzles", "colp": "Every collection, in one place. Pick the kind of puzzle you enjoy.", "yours": "Yours", "openb": "Open", "soon": "Coming soon", "havebk": "I have the book", "amz": "See the book on Amazon", "incart": "In your cart. See cart", "add": "Add to cart", "nonet": "Please connect to the internet and open the app again.", "all": "All", "ws": "Word search", "cw": "Crosswords", "pz": "{0} puzzles", "none": "Nothing here yet.", "ycart": "Your cart", "rem": "Remove", "swap": "Get {0} for {1} instead", "tot": "Total", "pay": "Pay by card or PayPal", "gum": "You pay on Gumroad, our secure payment partner. Taxes, if any, are added there.", "empty": "Your cart is empty.", "goshop": "See the collections", "paid": "Already paid?", "paste": "Paste the license key from your receipt email. For several books, paste all the keys.", "unlb": "Unlock my books", "mword": "Not that one. You can check it in the answers at the back.", "mkey": "We could not find that code. Please check it and try again.", "muses": "This code has been used on too many devices. Reply to your receipt email and we will help.", "mstore": "Something is not answering right now. Please try again in a minute.", "mnet": "No internet connection. Please connect and try again.", "one": "One moment", "puz": "Puzzles", "pof": "Puzzle {0} of {1}", "slide": "Slide your finger over a word", "hint": "Hint", "again": "Restart", "next": "Next", "bon": "Bonus word", "dyk": "Did you know?", "nextp": "Next puzzle", "look": "Look at the grid", "allp": "All puzzles", "lgrid": "Letter grid", "cgrid": "Crossword grid", "del": "Delete", "chk": "Check my letters", "red": "The red letters are not right", "good": "So far, so good", "tapq": "Tap a square, then type", "well": "Well done!", "cwf": "You solved the whole crossword.", "clue": "{0} across, {1} letters", "clued": "{0} down, {1} letters", "acr": "Across", "dow": "Down", "wdone": "{0} of {1} words found", "already": "{0} is already found", "bfound": "Bonus word: {0}!", "found": "You found {0}", "perf": "All 13 words. Perfect!", "more": "One more is still hiding, the bonus word: {0}.", "findb": "Find the bonus word", "notw": "Not a word on the list. Try again.", "tapl": "Now tap the last letter of the word", "every": "Every word is found", "onel": "One letter for you", "bstart": "The bonus word starts here", "start": "{0} starts here", "sure": "Tap Restart again to clear this puzzle", "fresh": "A fresh start", "inen": "In English", "inpt": "In Portuguese", "inst": "Keep this app on your home screen", "ios": "To keep this app on your home screen: tap the Share button in your browser, then Add to Home Screen.", "lang": "Language" }, "pt": { "books": "Meus livros", "col": "Coleções", "cart": "Carrinho", "hero": "Passatempos para momentos tranquilos", "how": "Passe o dedo sobre a palavra, e ela é marcada na lista para você.", "have": "O aplicativo que acompanha o seu livro. Libere os jogos aqui.", "cont": "Continuar: ", "of": " de ", "unl": "Liberar {0} jogos", "colp": "Todas as coleções em um só lugar. Escolha o tipo de passatempo de que você gosta.", "yours": "É seu", "openb": "Abrir", "soon": "Em breve", "havebk": "Eu tenho o livro", "amz": "Ver o livro na Amazon", "incart": "No carrinho. Ver carrinho", "add": "Colocar no carrinho", "nonet": "Conecte-se à internet e abra o aplicativo de novo.", "all": "Todos", "ws": "Caça-palavras", "cw": "Palavras cruzadas", "pz": "{0} jogos", "none": "Ainda não há nada aqui.", "ycart": "Seu carrinho", "rem": "Remover", "swap": "Levar {0} por {1}", "tot": "Total", "pay": "Pagar com cartão ou PayPal", "gum": "O pagamento é feito no Gumroad, nosso parceiro de pagamento seguro. Se houver impostos, eles são somados lá.", "empty": "Seu carrinho está vazio.", "goshop": "Ver as coleções", "paid": "Já pagou?", "paste": "Cole o código do e-mail do seu recibo. Se comprou vários livros, cole todos os códigos.", "unlb": "Liberar meus livros", "mword": "Não é essa. Confira nas respostas, no fim do livro.", "mkey": "Não encontramos esse código. Confira e tente de novo.", "muses": "Esse código já foi usado em muitos aparelhos. Responda ao e-mail do recibo e nós ajudamos.", "mstore": "Algo não está respondendo agora. Tente de novo em um minuto.", "mnet": "Sem internet. Conecte-se e tente de novo.", "one": "Um momento", "puz": "Jogos", "pof": "Jogo {0} de {1}", "slide": "Passe o dedo sobre uma palavra", "hint": "Dica", "again": "Recomeçar", "next": "Próximo", "bon": "Palavra bônus", "dyk": "Você sabia?", "nextp": "Próximo jogo", "look": "Ver o jogo", "allp": "Todos os jogos", "lgrid": "Quadro de letras", "cgrid": "Quadro das cruzadas", "del": "Apagar", "chk": "Conferir minhas letras", "red": "As letras vermelhas não estão certas", "good": "Até aqui, tudo certo", "tapq": "Toque em um quadrado e digite", "well": "Muito bem!", "cwf": "Você completou as palavras cruzadas.", "clue": "{0} horizontal, {1} letras", "clued": "{0} vertical, {1} letras", "acr": "Horizontais", "dow": "Verticais", "wdone": "{0} de {1} palavras encontradas", "already": "{0} já foi encontrada", "bfound": "Palavra bônus: {0}!", "found": "Você achou {0}", "perf": "Todas as 13 palavras. Perfeito!", "more": "Ainda falta uma, a palavra bônus: {0}.", "findb": "Procurar a palavra bônus", "notw": "Essa não está na lista. Tente de novo.", "tapl": "Agora toque na última letra da palavra", "every": "Todas as palavras foram encontradas", "onel": "Uma letra para você", "bstart": "A palavra bônus começa aqui", "start": "{0} começa aqui", "sure": "Toque em Recomeçar de novo para limpar este jogo", "fresh": "Tudo limpo, pode começar", "inen": "Em inglês", "inpt": "Em português", "inst": "Deixar o aplicativo na tela inicial", "ios": "Para deixar o aplicativo na tela inicial: toque no botão Compartilhar do navegador e depois em Adicionar à Tela de Início.", "lang": "Idioma" } };
+  const L_ = (k, ...a) => TX[st.ui][k].replace(/\{(\d)\}/g, (m, i) => a[i]);
+  const norm = (w) => String(w).toUpperCase().normalize("NFD").replace(/[^A-Z]/g, "");
+  let ask = null;
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    ask = e;
+    if (!$("home").hidden && tab === "books") home2();
+  });
+  addEventListener("appinstalled", () => {
+    ask = null;
+    if (!$("home").hidden) home2();
+  });
+  const inst = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone ? "" : ask ? `<button class="big w" id="inst" style="margin-top:28px">${L_("inst")}</button>` : /iPhone|iPad/.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1 ? `<p style="margin-top:28px">${L_("ios")}</p>` : "";
+  let P = [], B = null, cur = 0, CAT = { items: [] }, LIB = {}, st = { f: {}, last: "", cart: [], keys: {} }, a0 = null, drag = null, tap = null, tab = "books";
+  try {
+    st = Object.assign(st, JSON.parse(localStorage.getItem(KEY) || "{}"));
+  } catch (e) {
+  }
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k.startsWith("pack:")) try {
+        const b = JSON.parse(localStorage.getItem(k));
+        if (b.puzzles) LIB[b.id] = b;
+      } catch (e) {
+      }
+    }
+  } catch (e) {
+  }
+  st.ui = "en";
+  const save = () => {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(st));
+    } catch (e) {
+    }
+  };
+  const rnd = (s) => () => (s = Math.imul(s ^ s >>> 15, s | 1), s ^= s + Math.imul(s ^ s >>> 7, s | 61), ((s ^ s >>> 14) >>> 0) / 4294967296);
+  const T = {
+    petal: (a, b, g) => `<path fill="${a}" d="M0 10Q0 0 10 0Q10 10 0 10"/><path stroke="${g}" stroke-width=".4" d="M2 8L7 3"/>`,
+    flower: (a, b) => `<path fill="${a}" d="M5 5Q5 0 0 0Q0 5 5 5Q10 5 10 0Q5 0 5 5Q5 10 10 10Q10 5 5 5Q0 5 0 10Q5 10 5 5"/><circle cx="5" cy="5" r="1.3" fill="${b}"/>`,
+    quarter: (a, b, g) => `<circle cy="10" r="10" fill="${a}"/><circle cy="10" r="6.2" fill="${b}"/><circle cy="10" r="2.8" fill="${g}"/>`,
+    sun: (a, b) => `<circle cx="5" cy="10" r="4.2" fill="${a}"/><path stroke="${b}" stroke-width=".6" stroke-linecap="round" d="M5 4.4V2.6M1.5 5.7L.7 4.6M8.5 5.7L9.3 4.6"/>`,
+    wing: (a, b) => `<path fill="${a}" d="M5 5Q5 .6 .4 .6Q.4 5 5 5Q9.6 5 9.6 .6Q5 .6 5 5"/><path fill="${b}" d="M5 5Q5 9 1.6 9Q1.6 5 5 5Q8.4 5 8.4 9Q5 9 5 5"/><path stroke="#fff" stroke-width=".7" stroke-linecap="round" d="M5 3.4V7.4"/>`,
+    cup: (a, b) => `<path fill="${a}" d="M1.2 4.8H7.8A3.3 3.3 0 0 1 1.2 4.8"/><circle cx="7.8" cy="5.9" r="1.1" fill="none" stroke="${a}" stroke-width=".7"/><path stroke="${b}" stroke-width=".6" stroke-linecap="round" fill="none" d="M1.4 9H7.6M3 3.8Q2 2.8 3 1.4M5 3.8Q4 2.8 5 1.4M7 3.8Q6 2.8 7 1.4"/>`,
+    drop: (a, b) => `<path fill="${a}" d="M5 1Q8 4.4 8 6.2A3 3 0 0 1 2 6.2Q2 4.4 5 1"/><circle cx="5.8" cy="6.5" r="1" fill="${b}"/>`,
+    wave: (a, b) => [1.5, 4, 6.5, 9].map((y, i) => `<path fill="none" stroke="${i % 2 ? a : b}" stroke-width="1" d="M0 ${y}Q2.5 ${y - 2} 5 ${y}T10 ${y}"/>`).join(""),
+    moon: (a, b, g) => `<circle cx="5" cy="5" r="3.8" fill="${a}"/><circle cx="6.6" cy="4" r="3.2" fill="${g}"/><circle cx="7.3" cy="3.4" r=".6" fill="${b}"/>`
+  };
+  const SET = [["petal", "flower", "quarter", "sun", "drop"], ["cup", "quarter", "petal", "flower", "moon"], ["wing", "wave", "petal", "sun", "quarter"]];
+  const art = (el, nx, ny, pal2, set, seed) => {
+    const r = rnd(seed * 7919 + 13);
+    let h = "", l = "";
+    for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++) {
+      let k;
+      do
+        k = set[r() * set.length | 0];
+      while (k === l);
+      l = k;
+      const c = [...pal2].sort(() => r() - 0.5), q = /petal|quarter/.test(k) ? (r() * 4 | 0) * 90 : 0;
+      h += `<svg x="${x * 10}" y="${y * 10}" width="10.03" height="10.03" viewBox="0 0 10 10"><rect width="10" height="10" fill="${c[0]}"/><g transform="rotate(${q} 5 5)">${T[k](c[1], c[2], c[0])}</g></svg>`;
+    }
+    el.setAttribute("viewBox", `0 0 ${nx * 10} ${ny * 10}`);
+    el.innerHTML = h;
+  };
+  const id = (i, b = B) => b.id + ":" + i, F = () => st.f[id(cur)] || (st.f[id(cur)] = []), done = (i, b = B) => b.type === "crossword" ? cwDone(b, i) : b.puzzles[i].w.every((w) => (st.f[id(i, b)] || []).includes(w));
+  const at = (r, c) => P[cur].g[r * N + c], pal = (i) => PAL[((i / 10 | 0) + (B.art || 0)) % 5];
+  const D8 = [[0, 1], [1, 0], [1, 1], [1, -1], [0, -1], [-1, 0], [-1, -1], [-1, 1]];
+  const find = (x) => {
+    const w = norm(x);
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) for (const [a, b] of D8) {
+      let k = 0;
+      while (k < w.length && r + a * k >= 0 && r + a * k < N && c + b * k >= 0 && c + b * k < N && at(r + a * k, c + b * k) === w[k]) k++;
+      if (k === w.length) return [r, c, r + a * (k - 1), c + b * (k - 1)];
+    }
+  };
+  const line = ([r, c, R, C], cls, col) => {
+    const l = document.createElementNS(NS, "line");
+    for (const [k, v] of Object.entries({ x1: c + 0.5, y1: r + 0.5, x2: C + 0.5 + (r === R && c === C ? 1e-3 : 0), y2: R + 0.5, class: cls })) l.setAttribute(k, v);
+    if (col) l.setAttribute("stroke", col);
+    return l;
+  };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (m) => `&#${m.charCodeAt()};`), money = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: CAT.currency || "USD" }).format(n);
+  const BG = ["#19B5C6", "#FFB8D2", "#FF9B54", "#B79CED", "#7CC6FE"], owned = (it) => it.packs.every((p) => LIB[p]), ready = (it) => it.price > 0 && !!(it.gumroad || window.DEMO), item = (i) => CAT.items.find((x) => x.id === i);
+  const inCart = () => st.cart.map(item).filter((i) => i && ready(i) && !owned(i));
+  const MSG = {};
+  for (const k of ["word", "key", "uses", "store", "net"]) Object.defineProperty(MSG, k, { get: () => L_("m" + k) });
+  const kind = (t) => L_(t === "crossword" ? "cw" : "ws"), mine = (i) => i.lang || "en";
+  let fk = "";
+  async function local(b) {
+    const f = await fetch(`${b.item}.bin`);
+    if (!f.ok) throw 1;
+    const d = new Uint8Array(await f.arrayBuffer()), S = crypto.subtle, w = norm(b.word);
+    for (const q of w.endsWith("S") ? [w, w.slice(0, -1)] : [w]) {
+      const k = await S.importKey("raw", new TextEncoder().encode(q), "PBKDF2", false, ["deriveKey"]), a = await S.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: d.slice(0, 16), iterations: 3e5 }, k, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      try {
+        const p = await S.decrypt({ name: "AES-GCM", iv: d.slice(16, 28) }, a, d.slice(28));
+        return new Response(JSON.stringify({ item: b.item, packs: JSON.parse(new TextDecoder().decode(p)) }));
+      } catch (e) {
+      }
+    }
+    return new Response('{"error":"word"}', { status: 403 });
+  }
+  async function unlock(body) {
+    let r;
+    try {
+      r = await local(body);
+    } catch (e) {
+      return MSG.net;
+    }
+    let j = {};
+    try {
+      j = await r.json();
+    } catch (e) {
+    }
+    if (!r.ok || !j.packs) return MSG[j.error] || MSG.store;
+    for (const b of j.packs) {
+      LIB[b.id] = b;
+      try {
+        navigator.storage && navigator.storage.persist && navigator.storage.persist().catch(() => {
+        });
+      } catch (e) {
+      }
+      try {
+        localStorage.setItem("pack:" + b.id, JSON.stringify(b));
+      } catch (e) {
+      }
+    }
+    if (body.key) st.keys[body.key] = j.item;
+    st.cart = st.cart.filter((c) => c !== j.item && !owned(item(c) || { packs: ["-"] }));
+    save();
+    return "";
+  }
+  const stat = () => {
+    document.documentElement.lang = st.ui;
+    for (const [i, k] of [["hint", "hint"], ["again", "again"], ["next", "next"], ["wn", "nextp"]]) $(i).textContent = L_(k);
+    $("bon").firstElementChild.textContent = L_("bon");
+    $("fact").firstElementChild.textContent = L_("dyk");
+    $("back").setAttribute("aria-label", L_("allp"));
+    $("grid").setAttribute("aria-label", L_("lgrid"));
+  };
+  const secs = (b) => {
+    const o = [];
+    b.puzzles.forEach((p, i) => {
+      if (!o.length || p.s !== o.slice(-1)[0][0]) o.push([p.s || L_("puz"), i, i + 1]);
+      else o.slice(-1)[0][2] = i + 1;
+    });
+    return o;
+  };
+  let W = null;
+  const words = (p) => {
+    const R = p.rows.length, C = p.rows[0].length, o = [], num = {};
+    let n = 0;
+    const ok = (r, c) => r >= 0 && c >= 0 && r < R && c < C && p.rows[r][c] !== "#";
+    for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
+      if (!ok(r, c)) continue;
+      const a = !ok(r, c - 1) && ok(r, c + 1), d = !ok(r - 1, c) && ok(r + 1, c);
+      if (a || d) {
+        num[r + "," + c] = ++n;
+        for (const [on, k, dr, dc] of [[a, "A", 0, 1], [d, "D", 1, 0]]) if (on) {
+          const L = [];
+          for (let y = r, x = c; ok(y, x); y += dr, x += dc) L.push([y, x]);
+          o.push({ n, k, L, clue: (k === "A" ? p.across : p.down)[n] || "" });
+        }
+      }
+    }
+    return { o, num, R, C };
+  };
+  const cwDone = (b, i) => {
+    const p = b.puzzles[i], f = st.f[b.id + ":" + i];
+    return !!f && !Array.isArray(f) && p.rows.every((r, y) => [...r].every((ch, x) => ch === "#" || f[y + "," + x] === ch));
+  };
+  const G = () => {
+    const k = id(cur);
+    if (!st.f[k] || Array.isArray(st.f[k])) st.f[k] = {};
+    return st.f[k];
+  };
+  const full = (w) => w.L.every(([y, x]) => G()[y + "," + x] === P[cur].rows[y][x]);
+  addEventListener("keydown", (e) => {
+    if ($("play").hidden || !B || B.type !== "crossword" || !$("win").hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    const l = e.key.length === 1 ? norm(e.key) : "";
+    if (l.length === 1) key2(l);
+    else if (e.key === "Backspace") {
+      e.preventDefault();
+      key2("<");
+    }
+  });
+  const say = (t) => $("say").textContent = t;
+  const cell = (e) => {
+    const r = $("grid").getBoundingClientRect();
+    return [Math.min(N - 1, Math.max(0, (e.clientY - r.top) / r.height * N | 0)), Math.min(N - 1, Math.max(0, (e.clientX - r.left) / r.width * N | 0))];
+  };
+  const snap = ([r, c], e) => {
+    const b = $("grid").getBoundingClientRect(), y = (e.clientY - b.top) / b.height * N - r - 0.5, x = (e.clientX - b.left) / b.width * N - c - 0.5;
+    const k = Math.round(Math.atan2(y, x) / (Math.PI / 4)), dx = Math.round(Math.cos(k * Math.PI / 4)), dy = Math.round(Math.sin(k * Math.PI / 4));
+    let n = Math.round(dx && dy ? (Math.abs(x) + Math.abs(y)) / 2 : Math.max(Math.abs(x), Math.abs(y)));
+    while (n > 0 && (r + dy * n < 0 || r + dy * n >= N || c + dx * n < 0 || c + dx * n >= N)) n--;
+    return [r + dy * n, c + dx * n];
+  };
+  const card = $("card");
+  card.addEventListener("pointerdown", (e) => {
+    if ((B == null ? void 0 : B.type) === "crossword") return;
+    e.preventDefault();
+    if (!e.isPrimary || e.button > 0) return;
+    try {
+      card.setPointerCapture(e.pointerId);
+    } catch (_) {
+    }
+    drag = cell(e);
+    a0 = line([...drag, ...drag], "now");
+    $("caps").append(a0);
+  });
+  card.addEventListener("pointermove", (e) => {
+    if (!drag || !e.isPrimary) return;
+    const [R, C] = snap(drag, e);
+    a0.setAttribute("x2", C + 0.501);
+    a0.setAttribute("y2", R + 0.5);
+  });
+  card.addEventListener("pointerup", (e) => {
+    if (!drag || !e.isPrimary) return;
+    const s = drag, q = snap(s, e);
+    drag = null;
+    if (q[0] === s[0] && q[1] === s[1]) {
+      if (tap) {
+        const t = tap;
+        tap = null;
+        if (!tryWord2(t, s)) say(L_("notw"));
+      } else {
+        tap = s;
+        say(L_("tapl"));
+      }
+    } else {
+      tap = null;
+      if (!tryWord2(s, q)) say(L_("notw"));
+    }
+    draw2();
+  });
+  card.addEventListener("pointercancel", () => {
+    drag = null;
+    draw2();
+  });
+  $("hint").onclick = () => {
+    if (B.type === "crossword") {
+      if (done(cur)) return say(L_("every"));
+      const g = G(), r2 = P[cur].rows, q = W.w.L.find((x) => g[x.join()] !== r2[x[0]][x[1]]);
+      if (!q) {
+        const n = W.o.find((w2) => !full(w2));
+        W.w = n;
+        W.i = 0;
+        return cwDraw2();
+      }
+      W.i = W.w.L.indexOf(q);
+      key2(r2[q[0]][q[1]]);
+      return say(L_("onel"));
+    }
+    const p = P[cur], w = [...p.w, p.b].find((w2) => !F().includes(w2));
+    if (!w) return say(L_("every"));
+    draw2();
+    const [r, c] = find(w);
+    $("caps").append(line([r, c, r, c], "tip"));
+    card.scrollIntoView({ block: "nearest" });
+    say(L_(w === p.b ? "bstart" : "start", w));
+  };
+  let sure = 0;
+  $("again").onclick = () => {
+    const cw = B.type === "crossword";
+    if ((cw ? Object.keys(G()).length : F().length) && Date.now() - sure > 4e3) {
+      sure = Date.now();
+      return say(L_("sure"));
+    }
+    sure = 0;
+    st.f[id(cur)] = cw ? {} : [];
+    save();
+    tap = null;
+    cw ? cwDraw2() : draw2();
+    say(L_("fresh"));
+  };
+  $("next").onclick = $("wn").onclick = () => open2(cur + 1);
+  $("wc").onclick = () => $("win").hidden = true;
+  $("back").onclick = () => home2("books");
+  $("tabs").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (b) home2(b.dataset.t);
+  };
+  $("view").onclick = (e) => {
+    var _a;
+    const b = e.target.closest("button");
+    if (!b) return;
+    const d = b.dataset;
+    if (b.id === "inst") {
+      ask == null ? void 0 : ask.prompt();
+      ask = null;
+    } else if (b.id === "go") {
+      const [q, i] = st.last.split(":");
+      openBook2(q, +i);
+    } else if (d.b) {
+      const k = LIB[d.b], s = secs(k).find((x) => x[1] === +d.i);
+      let i = s[1];
+      while (i < s[2] && done(i, k)) i++;
+      openBook2(d.b, i < s[2] ? i : s[1]);
+    } else if (d.add) {
+      const it = item(d.add);
+      st.cart = st.cart.filter((c) => {
+        var _a2;
+        return !((_a2 = item(c)) == null ? void 0 : _a2.packs.every((p) => it.packs.includes(p)));
+      });
+      if (!st.cart.some((c) => it.packs.every((p) => item(c).packs.includes(p)))) st.cart.push(it.id);
+      save();
+      home2();
+    } else if (d.del) {
+      st.cart = st.cart.filter((c) => c !== d.del);
+      save();
+      home2();
+    } else if (d.swap) {
+      const k = item(d.swap);
+      st.cart = st.cart.filter((c) => {
+        var _a2;
+        return !((_a2 = item(c)) == null ? void 0 : _a2.packs.every((p) => k.packs.includes(p)));
+      });
+      st.cart.push(k.id);
+      save();
+      home2();
+    } else if (d.open) {
+      home2("books");
+      (_a = document.querySelector(`[data-b="${d.open}"]`)) == null ? void 0 : _a.closest(".vol").scrollIntoView();
+    } else if ("f" in d) {
+      fk = d.f;
+      home2();
+    } else if (d.have) {
+      home2("books");
+      const e2 = $("k-" + d.have);
+      if (e2) {
+        e2.scrollIntoView({ block: "center" });
+        e2.focus({ preventScroll: true });
+      }
+    } else if (d.tab) home2(d.tab);
+    else if (b.id === "pay") {
+      const c = inCart();
+      if (window.DEMO) return DEMOPAY(c);
+      location.href = c.length === 1 ? `https://${CAT.seller}.gumroad.com/l/${c[0].gumroad}?wanted=true` : "https://gumroad.com/checkout?" + c.map((i) => "product=" + encodeURIComponent(i.gumroad)).join("&");
+    }
+  };
+  $("view").onsubmit = async (e) => {
+    e.preventDefault();
+    const f = e.target, o = f.querySelector("output"), b = f.querySelector("button");
+    if (b.disabled) return;
+    b.disabled = true;
+    o.textContent = L_("one");
+    if (f.id === "redeem") {
+      const K = [...new Set($("code").value.toUpperCase().match(/[A-Z0-9]{4,}(?:-[A-Z0-9]{4,})+/g) || [])];
+      let bad = [], m = K.length ? "" : MSG.key;
+      for (const k of K) {
+        const r = await unlock({ key: k, again: !!st.keys[k] });
+        if (r) {
+          m = r;
+          bad.push(k);
+        }
+      }
+      if (m) {
+        home2();
+        $("code").value = bad.join("\n") || "";
+        $("redeem").querySelector("output").textContent = m;
+      } else home2("books");
+    } else {
+      const m = await unlock({ item: f.dataset.v, word: f.querySelector("input").value });
+      if (m) {
+        const h = item(f.dataset.v).help;
+        o.textContent = m === MSG.word && h ? h : m;
+        b.disabled = false;
+      } else home2("books");
+    }
+  };
+  art($("hero"), innerWidth < 700 ? 6 : 12, innerWidth < 700 ? 3 : 2, PAL[0], SET[0], 5);
+  const boot = () => {
+    home2("books");
+    fetch("catalog.json").then((r) => r.json()).then((j) => {
+      CAT = j;
+      try {
+        localStorage.setItem("cat", JSON.stringify(j));
+      } catch (e) {
+      }
+    }).catch(() => {
+      try {
+        CAT = JSON.parse(localStorage.getItem("cat")) || CAT;
+      } catch (e) {
+      }
+    }).finally(() => {
+      if ($("play").hidden) home2();
+    });
+  };
+  boot();
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {
+  });
+}
+</script></body></html>
