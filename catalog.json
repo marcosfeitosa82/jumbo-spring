@@ -2,6 +2,7 @@
  "items": [
   {
    "id": "spring-kit",
+   "lang": "en",
    "type": "wordsearch",
    "name": "Spring Word Search Collection",
    "about": "All three volumes together",
@@ -15,6 +16,42 @@
    "book": "Open your 3-in-1 collection at puzzle 300. What is the bonus word?",
    "price": 0,
    "gumroad": ""
+  },
+  {
+   "id": "soon-en-cw",
+   "lang": "en",
+   "type": "crossword",
+   "name": "Crosswords",
+   "about": "Easy clues and large letters",
+   "art": 2,
+   "packs": [
+    "soon-en-cw"
+   ],
+   "soon": true
+  },
+  {
+   "id": "soon-pt-ws",
+   "lang": "pt",
+   "type": "wordsearch",
+   "name": "Caça-Palavras",
+   "about": "Letras grandes e uma curiosidade em cada jogo",
+   "art": 1,
+   "packs": [
+    "soon-pt-ws"
+   ],
+   "soon": true
+  },
+  {
+   "id": "soon-pt-cw",
+   "lang": "pt",
+   "type": "crossword",
+   "name": "Palavras Cruzadas",
+   "about": "Dicas fáceis e letras grandes",
+   "art": 4,
+   "packs": [
+    "soon-pt-cw"
+   ],
+   "soon": true
   }
  ]
 }
