@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Spring Word Search</title>
+<meta name="description" content="The companion app for your puzzle book. Slide your finger over a word, and the list checks it off for you.">
+<meta name="robots" content="noindex"><meta name="theme-color" content="#0B1B4D">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>@font-face{font-family:Lexend;font-weight:500;font-display:swap;src:url(l5.woff2) format('woff2')}@font-face{font-family:Lexend;font-weight:700;font-display:swap;src:url(l7.woff2) format('woff2')}@font-face{font-family:Lexend;font-weight:800;font-display:swap;src:url(l8.woff2) format('woff2')}@font-face{font-family:'Atkinson Hyperlegible';font-weight:700;font-display:swap;src:url(a7.woff2) format('woff2')}</style>
+<style>
+:root{color-scheme:light;--d:#0B1B4D;--a:#E0157A;--b:#19B5C6;--c:#FF9B54;--t:#E9EDFF;--on:#fff;--ink:#0B1B4D}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--t);color:var(--ink);font:500 17px/1.45 Lexend,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}button{font:700 17px Lexend,system-ui,sans-serif;color:inherit;border:0;cursor:pointer;min-height:48px}
+button:focus-visible{outline:4px solid var(--c);outline-offset:2px}[hidden]{display:none!important}
+.art{display:block;width:100%}.wrap{width:min(100%,1080px);margin:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#home{background:#0B1B4D;color:#fff;min-height:100vh}
+#home .in{padding:26px 20px 40px}#home h1{font-size:clamp(34px,9vw,60px);line-height:1.03;font-weight:800;max-width:11ch}
+#home .in{padding-bottom:120px}#home .in>p{margin:12px 0 22px;font-size:19px;max-width:34ch}
+#tabs{position:fixed;left:0;right:0;bottom:0;z-index:4;background:#fff;color:#0B1B4D;display:grid;grid-template-columns:repeat(3,1fr);padding:6px max(8px,calc(50vw - 300px)) max(6px,env(safe-area-inset-bottom));box-shadow:0 -2px 0 #0B1B4D22}
+#tabs button{background:none;border-radius:20px;font-size:17px;min-height:56px;padding:4px}#tabs [aria-current=page]{background:#0B1B4D;color:#fff}
+#tabs i{font-style:normal;background:#E0157A;color:#fff;border-radius:14px;padding:1px 9px;margin-left:6px;font-size:16px}
+#home h2.h{font-size:clamp(32px,8vw,50px);line-height:1.05;font-weight:800}
+.item{border-radius:26px;overflow:hidden;color:#0B1B4D;display:flex;flex-direction:column}.item>div{padding:18px;display:grid;gap:8px;flex:1;align-content:start}.item h3{font-size:23px;line-height:1.15;font-weight:800}.item strong{font-size:27px;font-weight:800}
+.big{background:#0B1B4D;color:#fff;border-radius:29px;min-height:58px;font-size:19px;padding:8px 20px;width:100%}.big[disabled]{opacity:.55;cursor:default}.big.o{background:#FF9B54;color:#0B1B4D}
+.link{background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+.line{display:flex;gap:12px;align-items:center;background:#fff;color:#0B1B4D;border-radius:22px;padding:14px 16px;margin-bottom:10px}.line span{flex:1;font-weight:700;font-size:18px;line-height:1.25}.line b{font-size:20px}
+.total{display:flex;justify-content:space-between;font-size:26px;font-weight:800;margin:20px 0}
+.box{background:#fff;color:#0B1B4D;border-radius:26px;padding:18px;margin-top:24px;display:grid;gap:10px}.box h3{font-size:22px;font-weight:800}.box textarea{width:100%;min-height:62px;border:3px solid #0B1B4D;border-radius:16px;font:700 18px "Atkinson Hyperlegible",Arial,sans-serif;padding:12px;resize:vertical;color:#0B1B4D;background:#fff}.box output{font-weight:700;min-height:24px}
+.col{max-width:640px}
+/* crossword */
+#cw{touch-action:manipulation}#cw rect{fill:#fff;stroke:#0B1B4D;stroke-width:.035}#cw rect.b{fill:#0B1B4D}#cw rect.w{fill:var(--t)}#cw rect.s{fill:var(--c)}#cw text{font:700 .66px "Atkinson Hyperlegible",Arial;fill:#0B1B4D;text-anchor:middle;pointer-events:none}#cw text.n{font-size:.27px;text-anchor:start}#cw text.x{fill:#C2003A}
+#kb{display:grid;gap:6px}#kb div{display:flex;gap:4px;justify-content:center}#kb button{flex:1 1 0;max-width:62px;min-height:52px;background:#fff;border-radius:12px;padding:0;font-size:20px}
+#clu{background:var(--d);color:#fff;border-radius:22px;padding:12px 16px;font-size:20px;min-height:76px}#clu b{display:block;font-size:16px;color:var(--on)}
+#cls{display:grid;gap:4px}#cls h3{font-size:20px;font-weight:800;margin-top:8px}#cls button{background:none;text-align:left;width:100%;font-weight:500;font-size:18px;padding:6px 10px;border-radius:14px}#cls .ok{text-decoration:line-through;opacity:.7}#cls .on{background:#fff}
+#go{background:#FF9B54;color:#0B1B4D;border-radius:30px;padding:16px 28px;font-size:20px}
+#vols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;margin-top:34px}
+.vol{border-radius:26px;overflow:hidden;color:#0B1B4D}.vol>div{padding:18px}.vol h2{font-size:25px;font-weight:800}
+.sec{display:flex;width:100%;align-items:center;gap:10px;background:none;text-align:left;border-top:2px solid #0B1B4D2e;padding:6px 2px;font-weight:500}
+.lock{padding:18px;display:grid;gap:10px}.lock label{font-size:18px}.lock input{width:100%;height:54px;border:3px solid #0B1B4D;border-radius:16px;background:#fff;color:#0B1B4D;font:700 20px "Atkinson Hyperlegible",Arial,sans-serif;text-transform:uppercase;padding:0 14px}.lock button{background:#0B1B4D;color:#fff;border-radius:27px;min-height:54px}.lock output{font-weight:700;min-height:24px}
+.sec b{margin-left:auto;font-weight:700;white-space:nowrap}
+</style>
+<main id="home"><svg class="art" id="hero" aria-hidden="true"></svg><div class="wrap in"><div id="view"></div></div><nav id="tabs" hidden style="display:none"><button data-t="books">My books</button><button data-t="shop">Shop</button><button data-t="cart">Cart</button></nav></main>
+<style>
+#play{min-height:100vh;display:flex;flex-direction:column}
+#top{background:var(--d);color:#fff;display:flex;align-items:center;gap:10px;padding:8px 10px}
+#top h2{font-size:clamp(20px,5.6vw,30px);line-height:1.1;font-weight:800;flex:1}
+#top small{display:block;font:500 14px Lexend;opacity:.9}
+.ic{background:#ffffff24;color:#fff;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;flex:none;padding:0}
+#ring{width:58px;height:58px;flex:none}#ring text{font:800 15px Lexend,system-ui,sans-serif;fill:#fff}
+#strip{height:34px}
+#area{display:grid;gap:12px;padding:10px;width:min(100%,640px);margin:auto}
+#card{position:relative;background:#fff;border-radius:22px;padding:8px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+#card svg{display:block;width:100%;overflow:visible}#card text{font:700 .8px "Atkinson Hyperlegible",Arial,sans-serif;fill:#0B1B4D;text-anchor:middle;pointer-events:none}
+#card line{stroke-linecap:round;stroke-width:.86;opacity:.45}#card line.now{opacity:.55;stroke:var(--c)}#card line.tip{opacity:.9;stroke:var(--c);animation:p .8s 3}
+@keyframes p{50%{opacity:.2}}
+#say{text-align:center;font-weight:700;min-height:26px;font-size:18px}
+#list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;list-style:none;margin:0;padding:0}
+#list li{background:#fff;border-radius:22px;padding:8px 4px 8px 7px;display:flex;align-items:center;gap:5px;font:700 clamp(14.5px,4.6vw,19px)/1.2 "Atkinson Hyperlegible",Arial}
+#list i{width:20px;height:20px;border-radius:50%;border:2.5px solid var(--a);flex:none;display:grid;place-items:center}
+#list .ok{background:var(--k);text-decoration:line-through;text-decoration-thickness:2.5px}#list .ok i{background:var(--ink);border-color:var(--ink)}#list .ok i::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translate(1px,-1px)}
+#bon{background:var(--d);color:#fff;border-radius:22px;padding:14px 16px}#bon b{color:var(--on)}#bon div{font:700 25px "Atkinson Hyperlegible",Arial,sans-serif;letter-spacing:.32em;margin-top:4px;overflow-wrap:anywhere}
+#fact{background:var(--d);color:#fff;border-radius:22px;padding:16px;font-size:19px}#fact b{display:block;color:var(--on);font-size:18px;font-weight:800}
+.row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.row button{background:#fff;border-radius:26px;padding:6px}
+#win{position:fixed;inset:0;background:var(--d);color:#fff;z-index:5;overflow:auto;display:flex;flex-direction:column}
+#win .in{padding:24px;width:min(100%,620px);margin:auto}#win h2{font-size:44px;line-height:1.05;font-weight:800}#win p{font-size:21px;margin:14px 0 24px}
+#win button{background:var(--c);color:#0B1B4D;border-radius:30px;padding:14px 26px;font-size:20px;margin:0 8px 10px 0}#win button+button{background:#fff}
+@media(min-width:560px) and (max-width:899px){#list{grid-template-columns:repeat(3,minmax(0,1fr))}#list li{font-size:17px}}
+@media(min-width:900px){#area{width:min(100%,1080px);grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:18px;padding:18px}#side{padding-top:4px}}
+#side{display:grid;gap:12px}
+</style>
+<main id="play" hidden><div id="top"><button class="ic" id="back" aria-label="All puzzles"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><h2><small id="where"></small><span id="ttl"></span></h2><svg id="ring" viewBox="0 0 60 60" role="img"><circle cx="30" cy="30" r="25" fill="none" stroke="#ffffff40" stroke-width="6"/><circle id="arc" cx="30" cy="30" r="25" fill="none" stroke-width="6" stroke-linecap="round" transform="rotate(-90 30 30)" pathLength="12"/><text x="30" y="35.5" text-anchor="middle" id="cnt"></text></svg></div>
+<svg id="strip" class="art" aria-hidden="true" preserveAspectRatio="xMidYMid slice"></svg>
+<div id="area"><div id="card"><svg id="grid" viewBox="0 0 13 13" role="img" aria-label="Letter grid"></svg></div>
+<div id="side"><div id="say" aria-live="polite"></div><div class="row"><button id="hint">Hint</button><button id="again">Restart</button><button id="next">Next</button></div><ul id="list"></ul><div id="cwp" hidden></div><div id="bon"><b>Bonus word</b> <span id="clue"></span><div id="blank"></div></div><div id="fact"><b>Did you know?</b><span id="ft"></span></div></div></div></main>
+<div id="win" hidden><svg class="art" id="warts" aria-hidden="true"></svg><div class="in"><h2 id="wh">Well done!</h2><p id="wf"></p><button id="wn">Next puzzle</button><button id="wc">Look at the grid</button></div></div>
+<script>{
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg',N=13,KEY='puz1';
+const PAL=[['#0B1B4D','#E0157A','#19B5C6','#FF9B54','#E9EDFF'],['#4A154B','#FF7A59','#B79CED','#FFB8D2','#F8ECF8'],['#0B4F6C','#FF9B54','#7CC6FE','#E0157A','#E3F4FB'],['#3B2A8C','#FF5DA2','#4FD6CB','#FFB26B','#EEEBFF'],['#7A1145','#19B5C6','#FF9F8F','#C9B6FF','#FDEAF1']];
+let P=[],B=null,cur=0,CAT={items:[]},LIB={},st={f:{},last:'',cart:[],keys:{}},a0=null,drag=null,tap=null,tab='books';
+try{st=Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('pack:'))try{const b=JSON.parse(localStorage.getItem(k));if(b.puzzles)LIB[b.id]=b}catch(e){}}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const rnd=s=>()=>(s=Math.imul(s^s>>>15,s|1),s^=s+Math.imul(s^s>>>7,s|61),((s^s>>>14)>>>0)/4294967296);
+// geometric tiles, 10 x 10 units
+const T={petal:(a,b,g)=>`<path fill="${a}" d="M0 10Q0 0 10 0Q10 10 0 10"/><path stroke="${g}" stroke-width=".4" d="M2 8L7 3"/>`,
+flower:(a,b)=>`<path fill="${a}" d="M5 5Q5 0 0 0Q0 5 5 5Q10 5 10 0Q5 0 5 5Q5 10 10 10Q10 5 5 5Q0 5 0 10Q5 10 5 5"/><circle cx="5" cy="5" r="1.3" fill="${b}"/>`,
+quarter:(a,b,g)=>`<circle cy="10" r="10" fill="${a}"/><circle cy="10" r="6.2" fill="${b}"/><circle cy="10" r="2.8" fill="${g}"/>`,
+sun:(a,b)=>`<circle cx="5" cy="10" r="4.2" fill="${a}"/><path stroke="${b}" stroke-width=".6" stroke-linecap="round" d="M5 4.4V2.6M1.5 5.7L.7 4.6M8.5 5.7L9.3 4.6"/>`,
+wing:(a,b)=>`<path fill="${a}" d="M5 5Q5 .6 .4 .6Q.4 5 5 5Q9.6 5 9.6 .6Q5 .6 5 5"/><path fill="${b}" d="M5 5Q5 9 1.6 9Q1.6 5 5 5Q8.4 5 8.4 9Q5 9 5 5"/><path stroke="#fff" stroke-width=".7" stroke-linecap="round" d="M5 3.4V7.4"/>`,
+cup:(a,b)=>`<path fill="${a}" d="M1.2 4.8H7.8A3.3 3.3 0 0 1 1.2 4.8"/><circle cx="7.8" cy="5.9" r="1.1" fill="none" stroke="${a}" stroke-width=".7"/><path stroke="${b}" stroke-width=".6" stroke-linecap="round" fill="none" d="M1.4 9H7.6M3 3.8Q2 2.8 3 1.4M5 3.8Q4 2.8 5 1.4M7 3.8Q6 2.8 7 1.4"/>`,
+drop:(a,b)=>`<path fill="${a}" d="M5 1Q8 4.4 8 6.2A3 3 0 0 1 2 6.2Q2 4.4 5 1"/><circle cx="5.8" cy="6.5" r="1" fill="${b}"/>`,
+wave:(a,b)=>[1.5,4,6.5,9].map((y,i)=>`<path fill="none" stroke="${i%2?a:b}" stroke-width="1" d="M0 ${y}Q2.5 ${y-2} 5 ${y}T10 ${y}"/>`).join(''),
+moon:(a,b,g)=>`<circle cx="5" cy="5" r="3.8" fill="${a}"/><circle cx="6.6" cy="4" r="3.2" fill="${g}"/><circle cx="7.3" cy="3.4" r=".6" fill="${b}"/>`};
+const SET=[['petal','flower','quarter','sun','drop'],['cup','quarter','petal','flower','moon'],['wing','wave','petal','sun','quarter']];
+const art=(el,nx,ny,pal,set,seed)=>{const r=rnd(seed*7919+13);let h='',l='';for(let y=0;y<ny;y++)for(let x=0;x<nx;x++){let k;do k=set[r()*set.length|0];while(k===l);l=k;const c=[...pal].sort(()=>r()-.5),q=/petal|quarter/.test(k)?(r()*4|0)*90:0;h+=`<svg x="${x*10}" y="${y*10}" width="10.03" height="10.03" viewBox="0 0 10 10"><rect width="10" height="10" fill="${c[0]}"/><g transform="rotate(${q} 5 5)">${T[k](c[1],c[2],c[0])}</g></svg>`}el.setAttribute('viewBox',`0 0 ${nx*10} ${ny*10}`);el.innerHTML=h};
+const id=(i,b=B)=>b.id+':'+i,F=()=>st.f[id(cur)]||(st.f[id(cur)]=[]),done=(i,b=B)=>b.type==='crossword'?cwDone(b,i):b.puzzles[i].w.every(w=>(st.f[id(i,b)]||[]).includes(w));
+const at=(r,c)=>P[cur].g[r*N+c],pal=i=>PAL[((i/10|0)+(B.art||0))%5];
+const D8=[[0,1],[1,0],[1,1],[1,-1],[0,-1],[-1,0],[-1,-1],[-1,1]];
+const find=w=>{for(let r=0;r<N;r++)for(let c=0;c<N;c++)for(const[a,b]of D8){let k=0;while(k<w.length&&r+a*k>=0&&r+a*k<N&&c+b*k>=0&&c+b*k<N&&at(r+a*k,c+b*k)===w[k])k++;if(k===w.length)return[r,c,r+a*(k-1),c+b*(k-1)]}};
+const line=([r,c,R,C],cls,col)=>{const l=document.createElementNS(NS,'line');for(const[k,v]of Object.entries({x1:c+.5,y1:r+.5,x2:C+.5+(r===R&&c===C?.001:0),y2:R+.5,class:cls}))l.setAttribute(k,v);if(col)l.setAttribute('stroke',col);return l};
+const esc=s=>String(s).replace(/[&<>"]/g,m=>`&#${m.charCodeAt()};`),money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:CAT.currency||'USD'}).format(n);
+const BG=['#19B5C6','#FFB8D2','#FF9B54','#B79CED','#7CC6FE'],owned=it=>it.packs.every(p=>LIB[p]),ready=it=>it.price>0&&!!(it.gumroad||window.DEMO),item=i=>CAT.items.find(x=>x.id===i);
+const inCart=()=>st.cart.map(item).filter(i=>i&&ready(i)&&!owned(i));
+const MSG={word:'Not that one. You can check it in the answers at the back.',key:'We could not find that code. Please check it and try again.',uses:'This code has been used on too many devices. Reply to your receipt email and we will help.',store:'The shop is not answering right now. Please try again in a minute.',net:'No internet connection. Please connect and try again.'};
+const kind=t=>t==='crossword'?'crosswords':'word searches';
+async function local(b){const f=await fetch(`${b.item}.bin`);if(!f.ok)throw 1;const d=new Uint8Array(await f.arrayBuffer()),S=crypto.subtle,k=await S.importKey('raw',new TextEncoder().encode(String(b.word).trim().toUpperCase()),'PBKDF2',false,['deriveKey']),a=await S.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:d.slice(0,16),iterations:300000},k,{name:'AES-GCM',length:256},false,['decrypt']);
+ try{const p=await S.decrypt({name:'AES-GCM',iv:d.slice(16,28)},a,d.slice(28));return new Response(JSON.stringify({item:b.item,packs:JSON.parse(new TextDecoder().decode(p))}))}catch(e){return new Response('{"error":"word"}',{status:403})}}
+async function unlock(body){let r;try{r=await local(body)}catch(e){return MSG.net}
+ let j={};try{j=await r.json()}catch(e){}if(!r.ok||!j.packs)return MSG[j.error]||MSG.store;
+ for(const b of j.packs){LIB[b.id]=b;try{localStorage.setItem('pack:'+b.id,JSON.stringify(b))}catch(e){}}
+ if(body.key)st.keys[body.key]=j.item;st.cart=st.cart.filter(c=>c!==j.item&&!owned(item(c)||{packs:['-']}));save();return''}
+function home(t){if(typeof t==='string')tab=t;$('play').hidden=$('win').hidden=true;$('home').hidden=false;B=null;
+ const c=inCart(),V=$('view');[...$('tabs').children].forEach(b=>{b.dataset.t===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');if(b.dataset.t==='cart')b.innerHTML='Cart'+(c.length?`<i>${c.length}</i>`:'')});
+ if(tab==='books'){const L=Object.values(LIB).sort((a,b)=>a.id<b.id?-1:1),[lb,li]=st.last.split(':'),go=LIB[lb]&&LIB[lb].puzzles[+li];
+  V.innerHTML=`<h1>${L.length?'My books':'Puzzles for quiet moments'}</h1><p>${L.length?'Slide your finger over a word, and the list checks it off for you.':'The companion app for your book. Unlock its puzzles here.'}</p>${go?`<button class="big o" id="go" style="width:auto">Continue: ${esc(go.t)}</button>`:''}<div id="vols">${L.map(b=>`<section class="vol" style="background:${BG[b.art%5||0]}"><svg class="art" data-a="${b.art}" aria-hidden="true"></svg><div><h2>${esc(b.title)}</h2>${secs(b).map(([n,i,e])=>`<button class="sec" data-b="${b.id}" data-i="${i}">${esc(n)}<b>${[...Array(e-i).keys()].filter(k=>done(i+k,b)).length} of ${e-i}</b></button>`).join('')}</div></section>`).join('')}${CAT.items.filter(i=>i.book&&!owned(i)).map(i=>`<section class="vol" style="background:${BG[i.art%5]}"><svg class="art" data-a="${i.art}" aria-hidden="true"></svg><div><h2>${esc(i.name)}</h2><form class="lock" data-v="${i.id}" style="padding:10px 0 0"><label for="k-${i.id}">${esc(i.book)}</label><input id="k-${i.id}" autocomplete="off" autocapitalize="characters" spellcheck="false"><button>Unlock ${i.count} puzzles</button><output aria-live="polite"></output></form></div></section>`).join('')}</div>`}
+ else if(tab==='shop')V.innerHTML=`<h2 class="h">Shop</h2><p>Choose a puzzle book for your phone or tablet. Pay once and keep it.</p><div id="vols">${CAT.items.map(i=>`<section class="item" style="background:${BG[i.art%5]}"><svg class="art" data-a="${i.art}" aria-hidden="true"></svg><div><h3>${esc(i.name)}</h3><span>${esc(i.about)}. ${i.count} ${kind(i.type)}.</span>${owned(i)?'<strong>Yours</strong><button class="big" data-open="1">Open my books</button>':ready(i)?`<strong>${money(i.price)}</strong>${st.cart.includes(i.id)?'<button class="big o" data-tab="cart">In your cart. See cart</button>':`<button class="big" data-add="${i.id}">Add to cart</button>`}`:'<strong>Coming soon</strong>'}</div></section>`).join('')||'The shop needs internet. Please connect and open the app again.'}</div>`;
+ else{const kit=CAT.items.find(k=>k.packs.length>1&&ready(k)&&!owned(k)&&!st.cart.includes(k.id)&&c.filter(x=>x.packs.every(p=>k.packs.includes(p))).reduce((s,x)=>s+x.price,0)>=k.price);
+  V.innerHTML=`<div class="col"><h2 class="h" style="margin-bottom:16px">Your cart</h2>${c.length?`${c.map(i=>`<div class="line"><span>${esc(i.name)}</span><b>${money(i.price)}</b><button class="link" data-del="${i.id}" aria-label="Remove ${esc(i.name)}">Remove</button></div>`).join('')}${kit?`<button class="link" data-swap="${kit.id}">Get ${esc(kit.name)} for ${money(kit.price)} instead</button>`:''}<div class="total"><span>Total</span><span>${money(c.reduce((s,i)=>s+i.price,0))}</span></div><button class="big o" id="pay">Pay by card or PayPal</button><p style="font-size:17px;margin-top:12px">You pay on Gumroad, our secure payment partner. Taxes, if any, are added there.</p>`:'<p>Your cart is empty.</p><button class="big o" data-tab="shop">Go to the shop</button>'}
+  <form class="box" id="redeem"><h3>Already paid?</h3><label for="code">Paste the license key from your receipt email. For several books, paste all the keys.</label><textarea id="code" autocomplete="off" spellcheck="false" autocapitalize="characters"></textarea><button class="big">Unlock my books</button><output aria-live="polite"></output></form></div>`}
+ V.querySelectorAll('svg[data-a]').forEach((e,k)=>{const a=+e.dataset.a||0;art(e,6,2,PAL[a%5],SET[a%3],a+3)});if(t)scrollTo(0,0)}
+const secs=b=>{const o=[];b.puzzles.forEach((p,i)=>{if(!o.length||p.s!==o.at(-1)[0])o.push([p.s||'Puzzles',i,i+1]);else o.at(-1)[2]=i+1});return o};
+function openBook(b,i){if(!LIB[b])return home('books');B=LIB[b];P=B.puzzles;open(i)}
+function open(i){if(!B||i>=P.length)return home('books');cur=i;st.last=id(i);save();const p=P[cur],c=pal(cur),R=document.documentElement.style,cw=B.type==='crossword';
+ ['--d','--a','--b','--c','--t'].forEach((k,j)=>R.setProperty(k,c[j]));R.setProperty('--on',c[0]==='#0B4F6C'?c[1]:c[3]);
+ $('home').hidden=$('win').hidden=true;$('play').hidden=false;$('ttl').textContent=p.t;$('where').textContent=`Puzzle ${cur+1} of ${P.length}`;
+ $('arc').setAttribute('stroke',c[3]==='#E0157A'?c[1]:c[3]);art($('strip'),24,1,c,SET[(B.art||0)%3],cur+1);
+ $('cwp').hidden=!cw;$('list').hidden=$('bon').hidden=cw;$('fact').hidden=!p.f;$('ft').textContent=p.f||'';$('card').hidden=false;$('cw')?.remove();$('grid').style.display=cw?'none':'';card.style.touchAction=cw?'manipulation':'none';tap=drag=null;
+ if(cw){cwOpen();scrollTo(0,0);return}
+ $('clue').textContent=p.c;const g=$('grid');g.innerHTML='<g id="caps"></g>'+[...p.g].map((ch,k)=>`<text x="${k%N+.5}" y="${(k/N|0)+.785}">${ch}</text>`).join('');say('Slide your finger over a word');draw();scrollTo(0,0)}
+// ---- crossword ----
+let W=null;
+const words=p=>{const R=p.rows.length,C=p.rows[0].length,o=[],num={};let n=0;const ok=(r,c)=>r>=0&&c>=0&&r<R&&c<C&&p.rows[r][c]!=='#';
+ for(let r=0;r<R;r++)for(let c=0;c<C;c++){if(!ok(r,c))continue;const a=!ok(r,c-1)&&ok(r,c+1),d=!ok(r-1,c)&&ok(r+1,c);if(a||d){num[r+','+c]=++n;
+  for(const[on,k,dr,dc]of[[a,'A',0,1],[d,'D',1,0]])if(on){const L=[];for(let y=r,x=c;ok(y,x);y+=dr,x+=dc)L.push([y,x]);o.push({n,k,L,clue:(k==='A'?p.across:p.down)[n]||''})}}}
+ return{o,num,R,C}};
+const cwDone=(b,i)=>{const p=b.puzzles[i],f=st.f[b.id+':'+i];return!!f&&!Array.isArray(f)&&p.rows.every((r,y)=>[...r].every((ch,x)=>ch==='#'||f[y+','+x]===ch))};
+const G=()=>{const k=id(cur);if(!st.f[k]||Array.isArray(st.f[k]))st.f[k]={};return st.f[k]};
+const full=w=>w.L.every(([y,x])=>G()[y+','+x]===P[cur].rows[y][x]);
+function cwOpen(){const p=P[cur];W=words(p);W.w=W.o[0];W.i=0;W.bad=false;const v=document.createElementNS(NS,'svg');v.id='cw';v.setAttribute('viewBox',`-.03 -.03 ${W.C+.06} ${W.R+.06}`);v.setAttribute('role','img');v.setAttribute('aria-label','Crossword grid');card.append(v);
+ v.onclick=e=>{const b=v.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*W.C|0,y=(e.clientY-b.top)/b.height*W.R|0,h=W.o.filter(w=>w.L.some(q=>q[0]===y&&q[1]===x));if(!h.length)return;const c=W.w.L[W.i];
+  W.w=c[0]===y&&c[1]===x&&h.length>1?h.find(w=>w!==W.w):h.includes(W.w)?W.w:h[0];W.i=W.w.L.findIndex(q=>q[0]===y&&q[1]===x);cwDraw()};
+ $('cwp').innerHTML=`<div id="side2" style="display:grid;gap:12px"><div id="clu" aria-live="polite"></div><div id="kb">${['QWERTYUIOP','ASDFGHJKL','ZXCVBNM<'].map(r=>`<div>${[...r].map(k=>`<button data-k="${k}"${k==='<'?' aria-label="Delete"':''}>${k==='<'?'&#9003;':k}</button>`).join('')}</div>`).join('')}</div><button class="big" id="chk">Check my letters</button><div id="cls"></div></div>`;
+ $('kb').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};$('chk').onclick=()=>{W.bad=true;cwDraw();say(P[cur].rows.some((r,y)=>[...r].some((ch,x)=>G()[y+','+x]&&G()[y+','+x]!==ch))?'The red letters are not right':'So far, so good')};
+ $('cls').onclick=e=>{const b=e.target.closest('button');if(b){W.w=W.o[+b.dataset.w];W.i=0;cwDraw();card.scrollIntoView({block:'start'})}};say('Tap a square, then type');cwDraw()}
+function key(k){const g=G(),q=W.w.L[W.i].join();W.bad=false;if(k==='<'){if(g[q])delete g[q];else if(W.i){W.i--;delete g[W.w.L[W.i].join()]}}
+ else{g[q]=k;if(W.i<W.w.L.length-1)W.i++;else if(full(W.w)){const n=W.o.find(w=>!full(w));if(n){W.w=n;W.i=Math.max(0,n.L.findIndex(x=>!g[x.join()]))}}}
+ save();cwDraw();const was=cur,b0=B;if(done(cur))setTimeout(()=>{if(cur===was&&B===b0&&!$('play').hidden&&done(cur))celebrate('Well done!',P[cur].f||'You solved the whole crossword.','Look at the grid')},600)}
+function cwDraw(){const p=P[cur],g=G(),cur_=W.w.L[W.i].join(),on=new Set(W.w.L.map(String));let h='';
+ for(let y=0;y<W.R;y++)for(let x=0;x<W.C;x++){const k=y+','+x,ch=p.rows[y][x];h+=`<rect x="${x}" y="${y}" width="1" height="1" class="${ch==='#'?'b':k===cur_?'s':on.has(k)?'w':''}"/>`;if(W.num[k])h+=`<text class="n" x="${x+.07}" y="${y+.29}">${W.num[k]}</text>`;if(g[k])h+=`<text class="${W.bad&&g[k]!==ch?'x':''}" x="${x+.52}" y="${y+.8}">${g[k]}</text>`}
+ $('cw').innerHTML=h;$('clu').innerHTML=`<b>${W.w.n} ${W.w.k==='A'?'across':'down'}, ${W.w.L.length} letters</b>${esc(W.w.clue)}`;
+ $('cls').innerHTML=['A','D'].map(k=>`<h3>${k==='A'?'Across':'Down'}</h3>`+W.o.map((w,i)=>w.k===k?`<button data-w="${i}" class="${full(w)?'ok':''} ${w===W.w?'on':''}"><b>${w.n}</b> ${esc(w.clue)}</button>`:'').join('')).join('');
+ const n=W.o.filter(full).length;$('cnt').textContent=`${n}/${W.o.length}`;$('arc').setAttribute('stroke-dasharray',`${n/W.o.length*12} 12`);$('arc').style.opacity=n?1:0;$('ring').setAttribute('aria-label',`${n} of ${W.o.length} words done`)}
+addEventListener('keydown',e=>{if($('play').hidden||!B||B.type!=='crossword'||!$('win').hidden||e.ctrlKey||e.metaKey||e.altKey)return;if(/^[a-z]$/i.test(e.key))key(e.key.toUpperCase());else if(e.key==='Backspace'){e.preventDefault();key('<')}});
+function celebrate(h,t,c){const q=pal(cur);art($('warts'),8,3,q,SET[(B.art||0)%3],cur+50);$('wh').textContent=h;$('wf').textContent=t;$('wc').textContent=c;$('win').hidden=false;$('wn').focus()}
+const say=t=>$('say').textContent=t;
+function draw(){const p=P[cur],f=F(),c=pal(cur),q=$('caps');q.replaceChildren();
+ f.forEach(w=>{const x=find(w);if(x)q.append(line(x,'',w===p.b?c[0]:c[1+Math.max(0,p.w.indexOf(w))%3]))});
+ if(tap)q.append(line([...tap,...tap],'now'));
+ $('list').innerHTML=p.w.map((w,k)=>`<li class="${f.includes(w)?'ok':''}" style="--k:${c[1+k%3]}66"><i></i><span>${w}</span></li>`).join('');
+ const n=p.w.filter(w=>f.includes(w)).length;$('cnt').textContent=`${n}/12`;$('arc').setAttribute('stroke-dasharray',`${n} 12`);$('arc').style.opacity=n?1:0;$('ring').setAttribute('aria-label',`${n} of 12 words found`);
+ $('blank').textContent=f.includes(p.b)?p.b:'_'.repeat(p.b.length)}
+const cell=e=>{const r=$('grid').getBoundingClientRect();return[Math.min(N-1,Math.max(0,(e.clientY-r.top)/r.height*N|0)),Math.min(N-1,Math.max(0,(e.clientX-r.left)/r.width*N|0))]};
+const snap=([r,c],e)=>{const b=$('grid').getBoundingClientRect(),y=(e.clientY-b.top)/b.height*N-r-.5,x=(e.clientX-b.left)/b.width*N-c-.5;const k=Math.round(Math.atan2(y,x)/(Math.PI/4)),dx=Math.round(Math.cos(k*Math.PI/4)),dy=Math.round(Math.sin(k*Math.PI/4));let n=Math.round(dx&&dy?(Math.abs(x)+Math.abs(y))/2:Math.max(Math.abs(x),Math.abs(y)));while(n>0&&(r+dy*n<0||r+dy*n>=N||c+dx*n<0||c+dx*n>=N))n--;return[r+dy*n,c+dx*n]};
+function tryWord([r,c],[R,C]){const dr=Math.sign(R-r),dc=Math.sign(C-c),n=Math.max(Math.abs(R-r),Math.abs(C-c));if((R-r)*(C-c)&&Math.abs(R-r)!==Math.abs(C-c))return false;
+ let s='';for(let k=0;k<=n;k++)s+=at(r+dr*k,c+dc*k);const p=P[cur],f=F(),z=[...s].reverse().join(''),w=[...p.w,p.b].find(w=>w===s||w===z);
+ if(!w)return false;if(f.includes(w)){say(`${w} is already found`);return true}
+ f.push(w);save();draw();navigator.vibrate?.(30);say(w===p.b?`Bonus word: ${w}!`:`You found ${w}`);
+ if(done(cur)&&w!==p.b){const b=f.includes(p.b),was=cur,b0=B;setTimeout(()=>{if(cur!==was||B!==b0||$('play').hidden||!done(cur))return;celebrate(b?'All 13 words. Perfect!':'Well done!',b?p.f:`One more is still hiding, the bonus word: ${p.c}.`,b?'Look at the grid':'Find the bonus word')},700)}
+ return true}
+const card=$('card');
+card.addEventListener('pointerdown',e=>{if(B?.type==='crossword')return;e.preventDefault();if(!e.isPrimary||e.button>0)return;try{card.setPointerCapture(e.pointerId)}catch(_){}drag=cell(e);a0=line([...drag,...drag],'now');$('caps').append(a0)});
+card.addEventListener('pointermove',e=>{if(!drag||!e.isPrimary)return;const[R,C]=snap(drag,e);a0.setAttribute('x2',C+.501);a0.setAttribute('y2',R+.5)});
+card.addEventListener('pointerup',e=>{if(!drag||!e.isPrimary)return;const s=drag,q=snap(s,e);drag=null;
+ if(q[0]===s[0]&&q[1]===s[1]){if(tap){const t=tap;tap=null;if(!tryWord(t,s))say('Not a word on the list. Try again.')}else{tap=s;say('Now tap the last letter of the word')}}
+ else{tap=null;if(!tryWord(s,q))say('Not a word on the list. Try again.')}draw()});
+card.addEventListener('pointercancel',()=>{drag=null;draw()});
+$('hint').onclick=()=>{if(B.type==='crossword'){if(done(cur))return say('Every word is found');const g=G(),r=P[cur].rows,q=W.w.L.find(x=>g[x.join()]!==r[x[0]][x[1]]);if(!q){const n=W.o.find(w=>!full(w));W.w=n;W.i=0;return cwDraw()}W.i=W.w.L.indexOf(q);key(r[q[0]][q[1]]);return say('One letter for you')}const p=P[cur],w=[...p.w,p.b].find(w=>!F().includes(w));if(!w)return say('Every word is found');draw();const[r,c]=find(w);$('caps').append(line([r,c,r,c],'tip'));card.scrollIntoView({block:'nearest'});say(w===p.b?'The bonus word starts here':`${w} starts here`)};
+let sure=0;$('again').onclick=()=>{const cw=B.type==='crossword';if((cw?Object.keys(G()).length:F().length)&&Date.now()-sure>4000){sure=Date.now();return say('Tap Restart again to clear this puzzle')}sure=0;st.f[id(cur)]=cw?{}:[];save();tap=null;cw?cwDraw():draw();say('A fresh start')};
+$('next').onclick=$('wn').onclick=()=>open(cur+1);$('wc').onclick=()=>$('win').hidden=true;$('back').onclick=()=>home('books');
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)home(b.dataset.t)};
+$('view').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='go'){const[q,i]=st.last.split(':');openBook(q,+i)}
+ else if(d.b){const k=LIB[d.b],s=secs(k).find(x=>x[1]===+d.i);let i=s[1];while(i<s[2]&&done(i,k))i++;openBook(d.b,i<s[2]?i:s[1])}
+ else if(d.add){const it=item(d.add);st.cart=st.cart.filter(c=>!item(c)?.packs.every(p=>it.packs.includes(p)));if(!st.cart.some(c=>it.packs.every(p=>item(c).packs.includes(p))))st.cart.push(it.id);save();home()}
+ else if(d.del){st.cart=st.cart.filter(c=>c!==d.del);save();home()}
+ else if(d.swap){const k=item(d.swap);st.cart=st.cart.filter(c=>!item(c)?.packs.every(p=>k.packs.includes(p)));st.cart.push(k.id);save();home()}
+ else if(d.open)home('books');else if(d.tab)home(d.tab);
+ else if(b.id==='pay'){const c=inCart();if(window.DEMO)return DEMOPAY(c);location.href=c.length===1?`https://${CAT.seller}.gumroad.com/l/${c[0].gumroad}?wanted=true`:'https://gumroad.com/checkout?'+c.map(i=>'product='+encodeURIComponent(i.gumroad)).join('&')}};
+$('view').onsubmit=async e=>{e.preventDefault();const f=e.target,o=f.querySelector('output'),b=f.querySelector('button');if(b.disabled)return;b.disabled=true;o.textContent='One moment';
+ if(f.id==='redeem'){const K=[...new Set($('code').value.toUpperCase().match(/[A-Z0-9]{4,}(?:-[A-Z0-9]{4,})+/g)||[])];let bad=[],m=K.length?'':MSG.key;for(const k of K){const r=await unlock({key:k,again:!!st.keys[k]});if(r){m=r;bad.push(k)}}
+  if(m){home();$('code').value=bad.join('\n')||'';$('redeem').querySelector('output').textContent=m}else home('books')}
+ else{const m=await unlock({item:f.dataset.v,word:f.querySelector('input').value});if(m){o.textContent=m;b.disabled=false}else home('books')}};
+art($('hero'),innerWidth<700?6:12,innerWidth<700?3:2,PAL[0],SET[0],5);
+const boot=()=>{home('books');fetch('catalog.json').then(r=>r.json()).then(j=>{CAT=j;try{localStorage.setItem('cat',JSON.stringify(j))}catch(e){}}).catch(()=>{try{CAT=JSON.parse(localStorage.getItem('cat'))||CAT}catch(e){}}).finally(()=>{if($('play').hidden)home()})};
+boot();
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}</script></body></html>

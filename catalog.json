@@ -1,0 +1,20 @@
+{
+ "items": [
+  {
+   "id": "spring-kit",
+   "type": "wordsearch",
+   "name": "Spring Word Search Collection",
+   "about": "All three volumes together",
+   "count": 300,
+   "art": 3,
+   "packs": [
+    "spring-1",
+    "spring-2",
+    "spring-3"
+   ],
+   "book": "Open your 3-in-1 collection at puzzle 300. What is the bonus word?",
+   "price": 0,
+   "gumroad": ""
+  }
+ ]
+}
