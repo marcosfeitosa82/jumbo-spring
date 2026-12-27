@@ -28,30 +28,6 @@
     "soon-en-cw"
    ],
    "soon": true
-  },
-  {
-   "id": "soon-pt-ws",
-   "lang": "pt",
-   "type": "wordsearch",
-   "name": "Caça-Palavras",
-   "about": "Letras grandes e uma curiosidade em cada jogo",
-   "art": 1,
-   "packs": [
-    "soon-pt-ws"
-   ],
-   "soon": true
-  },
-  {
-   "id": "soon-pt-cw",
-   "lang": "pt",
-   "type": "crossword",
-   "name": "Palavras Cruzadas",
-   "about": "Dicas fáceis e letras grandes",
-   "art": 4,
-   "packs": [
-    "soon-pt-cw"
-   ],
-   "soon": true
   }
  ]
 }
