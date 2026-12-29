@@ -101,7 +101,7 @@ button:focus-visible{outline:4px solid var(--c);outline-offset:2px}[hidden]{disp
       const ks = ["wordsearch", "crossword"], lg = [...new Set(CAT.items.map(mine))].sort((x, y) => (y === st.ui) - (x === st.ui));
       V.innerHTML = `<h2 class="h">${L_("col")}</h2><p>${L_("colp")}</p><div class="chips">${["", ...ks].map((k) => `<button data-f="${k}" aria-pressed="${fk === k}">${k ? kind(k) : L_("all")}</button>`).join("")}</div>${lg.map((g) => {
         const I = CAT.items.filter((i) => mine(i) === g && (!fk || i.type === fk));
-        return I.length ? `${lg.length > 1 ? `<h3 class="g">${L_("in" + g)}</h3>` : ""}<div class="shelf" style="margin-top:28px">${I.map((i) => `<section class="item" style="background:${BG[i.art % 5]}"><svg class="art" data-a="${i.art}" aria-hidden="true"></svg><div><small>${kind(i.type)}</small><h3 lang="${g}">${esc(i.name)}</h3>${i.about ? `<span lang="${g}">${esc(i.about)}.</span>` : ""}${i.count ? `<span>${L_("pz", i.count)}</span>` : ""}${i.soon ? `<strong>${L_("soon")}</strong>` : owned(i) ? `<strong>${L_("yours")}</strong><button class="big" data-open="${i.packs[0]}">${L_("openb")}</button>` : (ready(i) ? `<strong>${money(i.price)}</strong>${st.cart.includes(i.id) ? `<button class="big o" data-tab="cart">${L_("incart")}</button>` : `<button class="big" data-add="${i.id}">${L_("add")}</button>`}` : "") + (i.book ? `<button class="big${ready(i) ? " w" : ""}" data-have="${i.id}">${L_("havebk")}</button>` : "") + (i.amazon ? `<a class="big w" href="${esc(i.amazon)}" target="_blank" rel="noopener">${L_("amz")}</a>` : "")}</div></section>`).join("")}</div>` : "";
+        return I.length ? `${lg.length > 1 ? `<h3 class="g">${L_("in" + g)}</h3>` : ""}<div class="shelf" style="margin-top:28px">${I.map((i) => `<section class="item" style="background:${BG[i.art % 5]}"><svg class="art" data-a="${i.art}" aria-hidden="true"></svg><div><small>${kind(i.type)}</small><h3 lang="${g}">${esc(i.name)}</h3>${i.about ? `<span lang="${g}">${esc(i.about)}.</span>` : ""}${i.count ? `<span>${L_("pz", i.count)}</span>` : ""}${i.soon ? `<strong>${L_("soon")}</strong>` : owned(i) ? `<strong>${L_("yours")}</strong><button class="big" data-open="${i.packs[0]}">${L_("openb")}</button>` : (ready(i) ? `<strong>${money(i.price)}</strong>${st.cart.includes(i.id) ? `<button class="big o" data-tab="cart">${L_("incart")}</button>` : `<button class="big" data-add="${i.id}">${L_("add")}</button>`}` : "") + (i.book ? `<button class="big${ready(i) ? " w" : ""}" data-have="${i.id}">${L_("havebk")}</button>` : "") + (i.amazon ? `<a class="big w" href="${esc(AZ(i.amazon))}" target="_blank" rel="noopener">${L_("amz")}</a>` : "")}</div></section>`).join("")}</div>` : "";
       }).join("") || `<p>${CAT.items.length ? L_("none") : L_("nonet")}</p>`}`;
     } else {
       const kit = CAT.items.find((k) => k.packs.length > 1 && ready(k) && !owned(k) && !st.cart.includes(k.id) && c.filter((x) => x.packs.every((p) => k.packs.includes(p))).reduce((s, x) => s + x.price, 0) >= k.price);
@@ -376,6 +376,14 @@ button:focus-visible{outline:4px solid var(--c);outline-offset:2px}[hidden]{disp
     return l;
   };
   const esc = (s) => String(s).replace(/[&<>"]/g, (m) => `&#${m.charCodeAt()};`), money = (n) => new Intl.NumberFormat("en-US", { style: "currency", currency: CAT.currency || "USD" }).format(n);
+  const AZ = (u) => {
+    let z = "";
+    try {
+      z = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+    } catch (e) {
+    }
+    return z === "Europe/London" ? u.replace("amazon.com/", "amazon.co.uk/") : u;
+  };
   const BG = ["#19B5C6", "#FFB8D2", "#FF9B54", "#B79CED", "#7CC6FE"], owned = (it) => it.packs.every((p) => LIB[p]), ready = (it) => it.price > 0 && !!(it.gumroad || window.DEMO), item = (i) => CAT.items.find((x) => x.id === i);
   const inCart = () => st.cart.map(item).filter((i) => i && ready(i) && !owned(i));
   const MSG = {};
