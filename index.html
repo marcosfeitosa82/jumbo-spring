@@ -317,7 +317,7 @@ button:focus-visible{outline:4px solid var(--c);outline-offset:2px}[hidden]{disp
       const k = localStorage.key(i);
       if (k.startsWith("pack:")) try {
         const b = JSON.parse(localStorage.getItem(k));
-        if (b.puzzles) LIB[b.id] = b;
+        if (b.puzzles && b.rev === 2) LIB[b.id] = b;
       } catch (e) {
       }
     }
